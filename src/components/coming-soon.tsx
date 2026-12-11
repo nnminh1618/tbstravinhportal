@@ -20,7 +20,7 @@ export function ComingSoon({
   return (
     <Empty className="border border-dashed bg-card py-14">
       <EmptyHeader>
-        <EmptyMedia variant="icon" className="size-12 rounded-xl bg-background text-muted-foreground shadow-xs ring-1 ring-border">
+        <EmptyMedia variant="icon" className="size-12 rounded-xl bg-primary/10 text-primary">
           <Icon />
         </EmptyMedia>
         <EmptyTitle className="text-base">{title}</EmptyTitle>

@@ -15,7 +15,7 @@ export function AppIcon({ app }: { app: PortalApp }) {
     <Button
       asChild
       variant="ghost"
-      className="group h-auto w-full flex-col gap-2 rounded-xl px-1 py-2 whitespace-normal select-none hover:bg-transparent dark:hover:bg-transparent"
+      className="group h-auto w-full flex-col justify-start gap-2 rounded-xl px-1 py-2 whitespace-normal select-none hover:bg-transparent dark:hover:bg-transparent"
     >
       <a
         href={app.url}
@@ -70,7 +70,7 @@ export function AppItem({ app }: { app: PortalApp }) {
 /** Lưới icon ứng dụng */
 export function AppGrid({ apps, className }: { apps: PortalApp[]; className?: string }) {
   return (
-    <div className={cn("grid grid-cols-4 gap-x-2 gap-y-3 sm:grid-cols-6", className)}>
+    <div className={cn("grid grid-cols-4 items-start gap-x-2 gap-y-3 sm:grid-cols-6", className)}>
       {apps.map((app) => (
         <AppIcon key={app.id} app={app} />
       ))}

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { ArrowRight, Bell, CalendarDays, Sparkles, type LucideIcon } from "lucide-react"
+import { ArrowRight, Bell, CalendarDays, LayoutGrid, Sparkles, type LucideIcon } from "lucide-react"
 
 import { AppItem } from "@/components/app-card"
 import { BrandMark } from "@/components/brand-logo"
@@ -42,17 +42,20 @@ export function HomePage() {
   return (
     <div className="mx-auto w-full max-w-5xl space-y-4 px-4 py-5 md:space-y-6 md:px-8 md:py-8">
       {/* Lời chào */}
-      <Card className="relative gap-0 overflow-hidden py-0">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--color-muted),transparent_60%)]" />
-        <BrandMark className="pointer-events-none absolute -top-4 -right-4 size-32 opacity-[0.07] md:size-44" />
+      <Card className="relative gap-0 overflow-hidden border-0 bg-gradient-to-br from-brand-green to-brand-green-2 py-0 text-primary-foreground shadow-md">
+        <div className="pointer-events-none absolute -top-20 -left-16 size-56 rounded-full bg-brand-lime/15 blur-3xl" />
+        <BrandMark className="pointer-events-none absolute -right-6 -bottom-8 size-36 opacity-20 md:size-48" />
         <div className="relative space-y-3 p-5 md:p-7">
-          <Badge variant="outline" className="gap-1.5 bg-background font-normal text-muted-foreground">
+          <Badge variant="outline" className="gap-1.5 border-primary-foreground/20 bg-primary-foreground/10 font-normal text-primary-foreground/90">
             <CalendarDays />
             <span className="first-letter:uppercase">{today}</span>
           </Badge>
           <div className="space-y-1">
-            <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{greeting(now)}</h1>
-            <p className="text-sm text-muted-foreground">
+            <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+              {greeting(now)}
+              <span className="text-brand-lime">.</span>
+            </h1>
+            <p className="text-sm text-primary-foreground/75">
               Chào mừng đến cổng thông tin nội bộ TBS Trà Vinh.
             </p>
           </div>
@@ -62,10 +65,15 @@ export function HomePage() {
       {/* Ứng dụng */}
       <Card>
         <CardHeader>
-          <CardTitle>Ứng dụng</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <span className="flex size-7 items-center justify-center rounded-md bg-primary/10 text-primary">
+              <LayoutGrid className="size-4" />
+            </span>
+            Ứng dụng
+          </CardTitle>
           <CardDescription>Mở nhanh các hệ thống nội bộ</CardDescription>
           <CardAction>
-            <Button asChild variant="outline" size="sm">
+            <Button asChild size="sm">
               <Link to="/app">
                 Tất cả
                 <ArrowRight />
@@ -121,10 +129,15 @@ function PlaceholderCard({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{title}</CardTitle>
+        <CardTitle className="flex items-center gap-2">
+          <span className="flex size-7 items-center justify-center rounded-md bg-primary/10 text-primary">
+            <Icon className="size-4" />
+          </span>
+          {title}
+        </CardTitle>
         <CardDescription>{description}</CardDescription>
         <CardAction>
-          <Button asChild variant="ghost" size="icon" className="size-8" aria-label={`Mở ${title}`}>
+          <Button asChild variant="ghost" size="icon" className="size-8 text-primary hover:bg-primary/10 hover:text-primary" aria-label={`Mở ${title}`}>
             <Link to={to}>
               <ArrowRight />
             </Link>
@@ -134,7 +147,7 @@ function PlaceholderCard({
       <CardContent>
         <Empty className="rounded-lg border border-dashed bg-muted/30 p-6 md:p-6">
           <EmptyHeader>
-            <EmptyMedia variant="icon" className="bg-background shadow-xs ring-1 ring-border">
+            <EmptyMedia variant="icon" className="bg-primary/10 text-primary">
               <Icon />
             </EmptyMedia>
             <EmptyTitle className="text-sm">{emptyTitle}</EmptyTitle>
