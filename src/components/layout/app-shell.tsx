@@ -1,17 +1,14 @@
 import { useEffect } from "react"
-import { Link, NavLink, Outlet, useLocation, useMatch } from "react-router-dom"
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 import { Bell } from "lucide-react"
 
 import { BrandLogo, BrandMark } from "@/components/brand-logo"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { NAV_ITEMS } from "@/lib/nav"
-import { cn } from "@/lib/utils"
 
 export function AppShell() {
   const { pathname } = useLocation()
-  // Trang xem ứng dụng dùng toàn màn hình trên mobile
-  const immersive = Boolean(useMatch("/app/:id"))
 
   useEffect(() => {
     window.scrollTo({ top: 0 })
@@ -21,18 +18,13 @@ export function AppShell() {
     <div className="min-h-dvh bg-background">
       <DesktopSidebar />
 
-      {!immersive && <MobileHeader />}
+      <MobileHeader />
 
-      <main
-        className={cn(
-          "md:pl-64",
-          immersive ? "pb-0" : "pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0"
-        )}
-      >
+      <main className="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0 md:pl-64">
         <Outlet />
       </main>
 
-      {!immersive && <MobileBottomNav />}
+      <MobileBottomNav />
     </div>
   )
 }

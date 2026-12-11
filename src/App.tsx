@@ -1,7 +1,6 @@
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom"
 
 import { AppShell } from "@/components/layout/app-shell"
-import { AppViewerPage } from "@/pages/app-viewer"
 import { AppsPage } from "@/pages/apps"
 import { HomePage } from "@/pages/home"
 import { NotificationsPage } from "@/pages/notifications"
@@ -16,7 +15,6 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="thong-bao" element={<NotificationsPage />} />
           <Route path="app" element={<AppsPage />} />
-          <Route path="app/:id" element={<AppViewerPage />} />
           <Route path="tien-ich" element={<UtilitiesPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

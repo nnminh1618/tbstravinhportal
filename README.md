@@ -21,7 +21,7 @@ Kết quả nằm trong `dist/` – là web tĩnh, có thể đặt ở bất k�
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| `src/pages/` | Trang Chủ, Thông báo, App, Tiện ích, trang xem App |
+| `src/pages/` | Trang Chủ, Thông báo, App, Tiện ích |
 | `src/lib/apps.ts` | **Danh sách ứng dụng** – thêm app mới ở đây |
 | `src/lib/nav.ts` | Menu điều hướng |
 | `src/components/ui/` | Component shadcn/ui |
@@ -31,14 +31,4 @@ Thêm component shadcn: `npx shadcn@latest add <tên>`.
 
 ## Thêm ứng dụng
 
-Thêm một mục vào `APPS` trong `src/lib/apps.ts`. Trường `embeddable`:
-
-- `true` – mở ngay trong portal (iframe).
-- `false` – trang đích chặn nhúng, luôn mở tab mới.
-
-Với Google Apps Script, để cho phép nhúng trong portal, thêm vào `doGet()`:
-
-```js
-return HtmlService.createHtmlOutputFromFile('index')
-  .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
-```
+Thêm một mục vào `APPS` trong `src/lib/apps.ts`. Bấm vào ứng dụng sẽ mở link gốc trong tab mới.
