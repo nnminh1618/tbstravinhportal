@@ -1,4 +1,7 @@
+import { ArrowUpRight } from "lucide-react"
+
 import { Button } from "@/components/ui/button"
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item"
 import type { PortalApp } from "@/lib/apps"
 import { cn } from "@/lib/utils"
 
@@ -35,6 +38,32 @@ export function AppIcon({ app }: { app: PortalApp }) {
         </span>
       </a>
     </Button>
+  )
+}
+
+/** Ứng dụng dạng dòng (shadcn `Item`): icon, tên, mô tả và dấu mở tab mới */
+export function AppItem({ app }: { app: PortalApp }) {
+  const Icon = app.icon
+  return (
+    <Item asChild variant="outline" className="bg-card shadow-xs hover:bg-accent/60 [a]:hover:bg-accent/60">
+      <a
+        href={app.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${app.name} – ${app.fullName} (mở trong tab mới)`}
+      >
+        <ItemMedia className={cn("size-11 rounded-xl shadow-sm", app.tone)}>
+          <Icon className="size-5" strokeWidth={2} />
+        </ItemMedia>
+        <ItemContent className="min-w-0">
+          <ItemTitle>{app.name}</ItemTitle>
+          <ItemDescription className="line-clamp-2 sm:line-clamp-1">{app.fullName}</ItemDescription>
+        </ItemContent>
+        <ItemActions>
+          <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5" />
+        </ItemActions>
+      </a>
+    </Item>
   )
 }
 
