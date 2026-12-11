@@ -1,4 +1,4 @@
-import { HashRouter, Navigate, Route, Routes } from "react-router-dom"
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 
 import { AppShell } from "@/components/layout/app-shell"
 import { AppsPage } from "@/pages/apps"
@@ -8,8 +8,8 @@ import { UtilitiesPage } from "@/pages/utilities"
 
 export default function App() {
   return (
-    // HashRouter: chạy được trên mọi hosting tĩnh (GitHub Pages, IIS, thư mục nội bộ...) không cần cấu hình rewrite
-    <HashRouter>
+    // BrowserRouter: URL sạch (/app). Hosting phải rewrite mọi đường dẫn về index.html (xem vercel.json).
+    <BrowserRouter>
       <Routes>
         <Route element={<AppShell />}>
           <Route index element={<HomePage />} />
@@ -19,6 +19,6 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
-    </HashRouter>
+    </BrowserRouter>
   )
 }
