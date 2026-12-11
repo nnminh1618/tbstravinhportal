@@ -8,13 +8,12 @@ import { Card } from "@/components/ui/card"
 
 export function NotFoundPage() {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-5 md:px-8 md:py-8">
-      <Card className="relative min-h-[calc(100dvh-11rem)] items-center justify-center gap-0 overflow-hidden bg-gradient-to-b from-card to-muted py-10 md:min-h-[calc(100dvh-4rem)]">
-        <div className="pointer-events-none absolute top-10 left-1/2 size-72 -translate-x-1/2 rounded-full bg-brand-lime/15 blur-3xl" />
+    <div className="flex flex-1 flex-col p-4 md:p-6">
+      <Card className="flex-1 items-center justify-center gap-0 py-10">
         <Suspense fallback={<div className="h-64 md:h-80" />}>
-          <LostSprout className="relative h-64 w-full max-w-md md:h-80" />
+          <LostSprout className="h-64 w-full max-w-md md:h-80" />
         </Suspense>
-        <div className="relative flex flex-col items-center gap-2 px-6 text-center">
+        <div className="flex flex-col items-center gap-2 px-6 text-center">
           <p className="text-6xl font-bold tracking-tighter text-primary md:text-7xl">404</p>
           <h1 className="text-lg font-semibold md:text-xl">Không tìm thấy trang</h1>
           <Button asChild size="lg" className="mt-3">

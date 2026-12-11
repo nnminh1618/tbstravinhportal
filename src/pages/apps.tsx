@@ -35,7 +35,7 @@ export function AppsPage() {
   }, [query])
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-4 px-4 py-5 md:space-y-6 md:px-8 md:py-8">
+    <div className="flex flex-col gap-4 p-4 md:gap-6 md:p-6">
       <PageHeader title="Ứng dụng" icon={LayoutGrid} />
 
       {APPS.length > 8 && (
@@ -54,15 +54,13 @@ export function AppsPage() {
       )}
 
       {results.length > 0 ? (
-        <Card className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-card to-brand-lime/10 py-6">
-          {/* "Hình nền màn hình điện thoại": lưới chấm mờ */}
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--color-primary)_1px,transparent_1px)] [background-size:16px_16px] opacity-[0.07]" />
-          <CardContent className="relative">
+        <Card>
+          <CardContent>
             <AppGrid apps={results} />
           </CardContent>
         </Card>
       ) : (
-        <Empty className="border border-dashed bg-card">
+        <Empty className="border border-dashed">
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <SearchX />

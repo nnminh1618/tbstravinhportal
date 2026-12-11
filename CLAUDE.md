@@ -10,11 +10,11 @@
 - Dùng token màu trong `src/index.css`: `brand-green` (#013D27), `brand-green-2`, `brand-lime` (#8CC111), `brand-leaf` (#4B960D) và các token shadcn (`primary`, `secondary`, `accent`...). Không hard-code mã màu trong component.
 - Màu: nền, viền, chữ dùng xám trung tính (không ám xanh); xanh TBS là màu nhấn (hero, nút chính, mục đang chọn, ô icon).
 - Logo: header và sidebar dùng **logo đầy đủ** (`BrandLogo`, `logo-tbs.webp`). Logo không chữ (`BrandMark`, `logo-mark.webp`) chỉ dùng cho favicon / icon web.
-- Header/sidebar: logo đầy đủ + hai dòng "TBS TRÀ VINH" / "CỔNG THÔNG TIN NỘI BỘ" (`BrandLockup` trong `app-shell.tsx`).
+- Header/sidebar: logo đầy đủ + hai dòng "TBS TRÀ VINH" / "CỔNG THÔNG TIN NỘI BỘ" (`BrandLockup` trong `app-shell.tsx`). Layout: shadcn `Sidebar` variant `inset` (desktop) + bottom nav (mobile).
 - Font: Inter (`@fontsource-variable/inter`). Nội dung giao diện bằng tiếng Việt.
 
 ## Nội dung
-- Gọn chữ nhưng **không đơn điệu**: giữ chiều sâu, màu, icon, hiệu ứng. Trang con dùng `PageHeader` (khối xanh có icon).
+- Gọn chữ nhưng không đơn điệu; đẹp nhờ **cấu trúc chuẩn shadcn** (Sidebar inset, Breadcrumb, Card header/action, Item, Empty), không nhờ hiệu ứng. Tránh kiểu "vibe code": gradient chồng lớp, blur/glow, bóng màu, lưới chấm, watermark.
 - Ngắn gọn: bỏ câu mô tả thừa hoặc hiển nhiên (vd "mở trong tab mới", "2 ứng dụng", câu chào mừng, phụ đề lặp lại tiêu đề).
 
 ## 3D
