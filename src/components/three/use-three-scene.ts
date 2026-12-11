@@ -110,10 +110,13 @@ export function useThreeScene<T extends HTMLElement>(
       io.disconnect()
       window.removeEventListener("pointermove", onPointer)
       scene.traverse((obj) => {
-        if (obj instanceof THREE.Mesh || obj instanceof THREE.LineSegments) {
+        if (obj instanceof THREE.Mesh || obj instanceof THREE.LineSegments || obj instanceof THREE.Points) {
           obj.geometry.dispose()
           const mats = Array.isArray(obj.material) ? obj.material : [obj.material]
-          mats.forEach((m) => m.dispose())
+          mats.forEach((m) => {
+            if ("map" in m && m.map instanceof THREE.Texture) m.map.dispose()
+            m.dispose()
+          })
         }
       })
       renderer.dispose()

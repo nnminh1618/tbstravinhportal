@@ -3,7 +3,8 @@ import { Link } from "react-router-dom"
 import { ArrowRight, Bell, CalendarDays, LayoutGrid, Sparkles, type LucideIcon } from "lucide-react"
 
 import { AppItem } from "@/components/app-card"
-import { LeafField } from "@/components/three"
+import { BrandMark } from "@/components/brand-logo"
+import { TechWave } from "@/components/three"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -42,10 +43,11 @@ export function HomePage() {
     <div className="mx-auto w-full max-w-5xl space-y-4 px-4 py-5 md:space-y-6 md:px-8 md:py-8">
       {/* Lời chào */}
       <Card className="relative min-h-40 gap-0 overflow-hidden border-0 bg-gradient-to-br from-brand-green to-brand-green-2 py-0 text-primary-foreground shadow-md md:min-h-52">
-        <div className="pointer-events-none absolute -top-20 -left-16 size-56 rounded-full bg-brand-lime/15 blur-3xl" />
         <Suspense fallback={null}>
-          <LeafField className="absolute inset-0" />
+          <TechWave className="absolute inset-0 [mask-image:linear-gradient(to_right,transparent_10%,black_60%)]" />
         </Suspense>
+        <div className="pointer-events-none absolute -top-20 -left-16 size-56 rounded-full bg-brand-lime/15 blur-3xl" />
+        <BrandMark className="pointer-events-none absolute -right-6 -bottom-8 size-36 opacity-20 md:size-48" />
         <div className="relative flex h-full min-h-40 flex-col justify-center space-y-3 p-5 md:min-h-52 md:p-8">
           <Badge variant="outline" className="gap-1.5 border-primary-foreground/20 bg-primary-foreground/10 font-normal text-primary-foreground/90">
             <CalendarDays />
