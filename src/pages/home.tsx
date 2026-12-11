@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { ArrowRight, Bell, CalendarDays, Sparkles } from "lucide-react"
 
-import { AppTile } from "@/components/app-card"
+import { AppGrid } from "@/components/app-card"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import {
@@ -69,11 +69,9 @@ export function HomePage() {
       {/* Apps */}
       <section className="space-y-3">
         <SectionTitle title="Ứng dụng" to="/app" />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {APPS.map((app) => (
-            <AppTile key={app.id} app={app} />
-          ))}
-        </div>
+        <Card className="px-4 py-5">
+          <AppGrid apps={APPS} />
+        </Card>
       </section>
 
       {/* Notifications */}

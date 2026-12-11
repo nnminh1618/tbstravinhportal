@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
 import { SearchIcon, SearchX } from "lucide-react"
 
-import { AppCard } from "@/components/app-card"
+import { AppGrid } from "@/components/app-card"
 import { PageHeader } from "@/components/page-header"
 import {
   Empty,
@@ -51,11 +51,7 @@ export function AppsPage() {
       </div>
 
       {results.length > 0 ? (
-        <div className="grid gap-3">
-          {results.map((app) => (
-            <AppCard key={app.id} app={app} />
-          ))}
-        </div>
+        <AppGrid apps={results} className="pt-1" />
       ) : (
         <Empty className="border bg-card">
           <EmptyHeader>

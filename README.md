@@ -32,3 +32,10 @@ Thêm component shadcn: `npx shadcn@latest add <tên>`.
 ## Thêm ứng dụng
 
 Thêm một mục vào `APPS` trong `src/lib/apps.ts`. Bấm vào ứng dụng sẽ mở link gốc trong tab mới.
+
+## Đưa lên GitHub Pages
+
+Workflow `.github/workflows/deploy-pages.yml` tự build và deploy mỗi khi push.
+Lần đầu cần bật: **Settings → Pages → Build and deployment → Source: GitHub Actions**, sau đó vào tab **Actions** chạy lại workflow.
+
+Link: `https://nnminh1618.github.io/tbstravinhportal/`

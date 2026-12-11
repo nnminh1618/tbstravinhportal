@@ -1,60 +1,52 @@
-import { ExternalLink } from "lucide-react"
-
-import { Card } from "@/components/ui/card"
 import type { PortalApp } from "@/lib/apps"
 import { cn } from "@/lib/utils"
 
-/** Ô ứng dụng nhỏ dạng lưới (Trang chủ) */
-export function AppTile({ app }: { app: PortalApp }) {
+/**
+ * Icon ứng dụng kiểu màn hình chính điện thoại.
+ * Bấm vào luôn mở link gốc của ứng dụng trong tab mới.
+ */
+export function AppIcon({ app }: { app: PortalApp }) {
   const Icon = app.icon
   return (
-    <AppLink app={app} className="group block outline-none">
-      <Card className="h-full gap-3 p-4 transition-all group-hover:border-brand-leaf/50 group-hover:shadow-md group-focus-visible:ring-[3px] group-focus-visible:ring-ring/50 group-active:scale-[0.98]">
-        <div className={cn("flex size-12 items-center justify-center rounded-2xl", app.tone)}>
-          <Icon className="size-6" />
-        </div>
-        <div className="min-w-0">
-          <div className="truncate font-semibold">{app.name}</div>
-          <div className="line-clamp-2 text-xs text-muted-foreground">{app.fullName}</div>
-        </div>
-      </Card>
-    </AppLink>
-  )
-}
-
-/** Thẻ ứng dụng dạng danh sách (trang App) */
-export function AppCard({ app }: { app: PortalApp }) {
-  const Icon = app.icon
-  return (
-    <AppLink app={app} className="group block outline-none">
-      <Card className="flex-row items-center gap-4 p-4 transition-all group-hover:border-brand-leaf/50 group-hover:shadow-md group-focus-visible:ring-[3px] group-focus-visible:ring-ring/50 group-active:scale-[0.99]">
-        <div className={cn("flex size-14 shrink-0 items-center justify-center rounded-2xl", app.tone)}>
-          <Icon className="size-7" />
-        </div>
-        <div className="min-w-0 flex-1 space-y-1">
-          <div className="font-semibold">{app.name}</div>
-          <div className="text-sm font-medium text-foreground/80">{app.fullName}</div>
-          <p className="line-clamp-2 text-xs text-muted-foreground">{app.description}</p>
-        </div>
-        <ExternalLink className="size-5 shrink-0 text-muted-foreground" />
-      </Card>
-    </AppLink>
-  )
-}
-
-/** Luôn mở link gốc của ứng dụng trong tab mới */
-function AppLink({
-  app,
-  className,
-  children,
-}: {
-  app: PortalApp
-  className?: string
-  children: React.ReactNode
-}) {
-  return (
-    <a href={app.url} target="_blank" rel="noopener noreferrer" className={className}>
-      {children}
+    <a
+      href={app.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${app.name} – ${app.fullName}`}
+      title={app.fullName}
+      className="group flex flex-col items-center gap-1.5 rounded-2xl outline-none select-none"
+    >
+      <span
+        className={cn(
+          "relative flex aspect-square w-full max-w-[4.25rem] items-center justify-center overflow-hidden rounded-[1.35rem] shadow-md ring-1 ring-black/5 transition-transform duration-150",
+          "group-hover:-translate-y-0.5 group-hover:shadow-lg group-active:scale-90",
+          "group-focus-visible:ring-[3px] group-focus-visible:ring-ring/60",
+          app.tone
+        )}
+      >
+        {/* Ánh sáng nhẹ phía trên cho cảm giác icon bóng */}
+        <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent" />
+        <Icon className="relative size-[45%] drop-shadow-sm" strokeWidth={2} />
+      </span>
+      <span className="line-clamp-2 w-full text-center text-[11.5px] leading-tight font-medium text-foreground/90">
+        {app.name}
+      </span>
     </a>
+  )
+}
+
+/** Lưới icon ứng dụng */
+export function AppGrid({ apps, className }: { apps: PortalApp[]; className?: string }) {
+  return (
+    <div
+      className={cn(
+        "grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-6 lg:grid-cols-8",
+        className
+      )}
+    >
+      {apps.map((app) => (
+        <AppIcon key={app.id} app={app} />
+      ))}
+    </div>
   )
 }
