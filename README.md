@@ -15,7 +15,7 @@ npm run dev
 npm run build
 ```
 
-Kết quả nằm trong `dist/` – là web tĩnh, có thể đặt ở bất kỳ đâu (GitHub Pages, IIS, Nginx, thư mục chia sẻ...). Dùng `HashRouter` và `base: "./"` nên không cần cấu hình rewrite.
+Kết quả nằm trong `dist/` – là web tĩnh, có thể đặt ở bất kỳ đâu (Vercel, IIS, Nginx, thư mục chia sẻ...). Dùng `HashRouter` và `base: "./"` nên không cần cấu hình rewrite.
 
 ## Cấu trúc
 
@@ -33,9 +33,6 @@ Thêm component shadcn: `npx shadcn@latest add <tên>`.
 
 Thêm một mục vào `APPS` trong `src/lib/apps.ts`. Bấm vào ứng dụng sẽ mở link gốc trong tab mới.
 
-## Đưa lên GitHub Pages
+## Deploy
 
-Workflow `.github/workflows/deploy-pages.yml` tự build và deploy mỗi khi push.
-Lần đầu cần bật: **Settings → Pages → Build and deployment → Source: GitHub Actions**, sau đó vào tab **Actions** chạy lại workflow.
-
-Link: `https://nnminh1618.github.io/tbstravinhportal/`
+Dự án được deploy trên **Vercel**, tự động build mỗi khi push lên GitHub (Framework: Vite, Output: `dist`).
