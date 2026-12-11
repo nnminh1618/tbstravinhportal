@@ -8,7 +8,7 @@ export type NavItem = {
 
 export const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Trang chủ", icon: House },
-  { to: "/thong-bao", label: "Thông báo", icon: Bell },
-  { to: "/app", label: "Ứng dụng", icon: LayoutGrid },
-  { to: "/tien-ich", label: "Tiện ích", icon: Sparkles },
+  { to: "/notifications", label: "Thông báo", icon: Bell },
+  { to: "/apps", label: "Ứng dụng", icon: LayoutGrid },
+  { to: "/utilities", label: "Tiện ích", icon: Sparkles },
 ]

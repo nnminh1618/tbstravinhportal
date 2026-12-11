@@ -15,7 +15,7 @@ npm run dev
 npm run build
 ```
 
-Kết quả nằm trong `dist/` – là web tĩnh, có thể đặt ở bất kỳ đâu (Vercel, IIS, Nginx, thư mục chia sẻ...). Dùng `BrowserRouter` (URL sạch như `/app`), nên máy chủ phải rewrite mọi đường dẫn không phải file về `index.html` (Vercel: đã có `vercel.json`).
+Kết quả nằm trong `dist/` – là web tĩnh, có thể đặt ở bất kỳ đâu (Vercel, IIS, Nginx, thư mục chia sẻ...). Dùng `BrowserRouter` (URL sạch như `/apps`), nên máy chủ phải rewrite mọi đường dẫn không phải file về `index.html` (Vercel: đã có `vercel.json`).
 
 ## Cấu trúc
 

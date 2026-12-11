@@ -29,4 +29,4 @@
 ## Build & deploy
 - `npm run dev`, `npm run build` (kết quả ở `dist/`).
 - Nhánh chính: `main`.
-- Deploy: Vercel CLI – `vercel --prod` (lần đầu `vercel login` rồi `vercel` để liên kết project). Dùng `BrowserRouter` (URL sạch như `/app`); `vercel.json` rewrite mọi đường dẫn về `index.html`. Hosting khác cũng phải cấu hình rewrite tương tự.
+- Deploy: Vercel CLI – `vercel --prod` (lần đầu `vercel login` rồi `vercel` để liên kết project). Dùng `BrowserRouter` (URL sạch: `/apps`, `/notifications`, `/utilities`); `vercel.json` rewrite mọi đường dẫn về `index.html`. Hosting khác cũng phải cấu hình rewrite tương tự.

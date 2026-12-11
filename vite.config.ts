@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 
 export default defineConfig({
-  // Absolute base: BrowserRouter serves nested paths like /app, so assets must load from the root
+  // Absolute base: BrowserRouter serves nested paths like /apps, so assets must load from the root
   base: "/",
   plugins: [react(), tailwindcss()],
   resolve: {

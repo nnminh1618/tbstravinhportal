@@ -67,7 +67,7 @@ export function HomePage() {
           </CardTitle>
           <CardAction>
             <Button asChild size="sm">
-              <Link to="/app">
+              <Link to="/apps">
                 Tất cả
                 <ArrowRight />
               </Link>
@@ -82,8 +82,8 @@ export function HomePage() {
       </Card>
 
       <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-        <PlaceholderCard title="Thông báo mới" to="/thong-bao" icon={Bell} emptyTitle="Chưa có thông báo" />
-        <PlaceholderCard title="Tiện ích" to="/tien-ich" icon={Sparkles} emptyTitle="Sắp ra mắt" />
+        <PlaceholderCard title="Thông báo mới" to="/notifications" icon={Bell} emptyTitle="Chưa có thông báo" />
+        <PlaceholderCard title="Tiện ích" to="/utilities" icon={Sparkles} emptyTitle="Sắp ra mắt" />
       </div>
     </div>
   )

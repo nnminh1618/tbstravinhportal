@@ -9,14 +9,14 @@ import { UtilitiesPage } from "@/pages/utilities"
 
 export default function App() {
   return (
-    // BrowserRouter: URL sạch (/app). Hosting phải rewrite mọi đường dẫn về index.html (xem vercel.json).
+    // BrowserRouter: URL sạch (/apps). Hosting phải rewrite mọi đường dẫn về index.html (xem vercel.json).
     <BrowserRouter>
       <Routes>
         <Route element={<AppShell />}>
           <Route index element={<HomePage />} />
-          <Route path="thong-bao" element={<NotificationsPage />} />
-          <Route path="app" element={<AppsPage />} />
-          <Route path="tien-ich" element={<UtilitiesPage />} />
+          <Route path="apps" element={<AppsPage />} />
+          <Route path="notifications" element={<NotificationsPage />} />
+          <Route path="utilities" element={<UtilitiesPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
