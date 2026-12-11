@@ -1,0 +1,44 @@
+# TBS Trà Vinh Portal
+
+Cổng thông tin nội bộ TBS Trà Vinh – React + Vite + Tailwind CSS v4 + **shadcn/ui**, tối ưu cho mobile.
+
+## Chạy thử
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+```
+
+Kết quả nằm trong `dist/` – là web tĩnh, có thể đặt ở bất kỳ đâu (GitHub Pages, IIS, Nginx, thư mục chia sẻ...). Dùng `HashRouter` và `base: "./"` nên không cần cấu hình rewrite.
+
+## Cấu trúc
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `src/pages/` | Trang Chủ, Thông báo, App, Tiện ích, trang xem App |
+| `src/lib/apps.ts` | **Danh sách ứng dụng** – thêm app mới ở đây |
+| `src/lib/nav.ts` | Menu điều hướng |
+| `src/components/ui/` | Component shadcn/ui |
+| `src/index.css` | Theme màu brand TBS (`--brand-green`, `--brand-lime`...) |
+
+Thêm component shadcn: `npx shadcn@latest add <tên>`.
+
+## Thêm ứng dụng
+
+Thêm một mục vào `APPS` trong `src/lib/apps.ts`. Trường `embeddable`:
+
+- `true` – mở ngay trong portal (iframe).
+- `false` – trang đích chặn nhúng, luôn mở tab mới.
+
+Với Google Apps Script, để cho phép nhúng trong portal, thêm vào `doGet()`:
+
+```js
+return HtmlService.createHtmlOutputFromFile('index')
+  .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+```
