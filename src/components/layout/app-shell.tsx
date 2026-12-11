@@ -1,10 +1,7 @@
 import { useEffect } from "react"
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
-import { Bell } from "lucide-react"
 
 import { BrandLogo, BrandMark } from "@/components/brand-logo"
-import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import { NAV_ITEMS } from "@/lib/nav"
 
 export function AppShell() {
@@ -20,7 +17,7 @@ export function AppShell() {
 
       <MobileHeader />
 
-      <main className="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0 md:pl-64">
+      <main className="pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0 md:pl-60">
         <Outlet />
       </main>
 
@@ -31,24 +28,12 @@ export function AppShell() {
 
 function MobileHeader() {
   return (
-    <header className="pt-safe sticky top-0 z-40 border-b bg-background/80 backdrop-blur-lg supports-[backdrop-filter]:bg-background/70 md:hidden">
-      <div className="flex h-14 items-center gap-3 px-4">
-        <Link to="/" className="flex items-center gap-2.5">
-          <BrandMark className="size-8" />
-          <div className="leading-tight">
-            <div className="text-[15px] font-bold tracking-tight text-brand-green dark:text-foreground">
-              TBS Trà Vinh
-            </div>
-            <div className="text-[11px] font-medium text-muted-foreground">Portal nội bộ</div>
-          </div>
+    <header className="pt-safe sticky top-0 z-40 border-b bg-background/90 backdrop-blur-lg supports-[backdrop-filter]:bg-background/75 md:hidden">
+      <div className="pl-safe pr-safe flex h-14 items-center">
+        <Link to="/" className="flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50" aria-label="Trang chủ">
+          <BrandMark className="size-7" />
+          <span className="text-base font-semibold tracking-tight">TBS Trà Vinh</span>
         </Link>
-        <div className="ml-auto">
-          <Button asChild variant="ghost" size="icon" aria-label="Thông báo">
-            <Link to="/thong-bao">
-              <Bell className="size-5" />
-            </Link>
-          </Button>
-        </div>
       </div>
     </header>
   )
@@ -58,18 +43,18 @@ function MobileBottomNav() {
   return (
     <nav
       aria-label="Điều hướng chính"
-      className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t bg-background/90 backdrop-blur-lg supports-[backdrop-filter]:bg-background/80 md:hidden"
+      className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 backdrop-blur-lg supports-[backdrop-filter]:bg-background/85 md:hidden"
     >
-      <ul className="mx-auto grid h-16 max-w-md grid-cols-4">
+      <ul className="pl-safe pr-safe mx-auto grid h-16 max-w-md grid-cols-4">
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
           <li key={to}>
             <NavLink
               to={to}
               end={to === "/"}
-              className="group flex h-full flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors aria-[current=page]:text-brand-green dark:aria-[current=page]:text-brand-lime"
+              className="group flex h-full flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground transition-colors outline-none aria-[current=page]:text-primary"
             >
-              <span className="flex h-7 w-14 items-center justify-center rounded-full transition-all group-active:scale-95 group-aria-[current=page]:bg-brand-lime/25">
-                <Icon className="size-[22px] group-aria-[current=page]:stroke-[2.4]" />
+              <span className="flex h-7 w-14 items-center justify-center rounded-full transition-colors group-active:bg-muted group-focus-visible:ring-[3px] group-focus-visible:ring-ring/50 group-aria-[current=page]:bg-primary/10">
+                <Icon className="size-5 group-aria-[current=page]:stroke-[2.25]" />
               </span>
               {label}
             </NavLink>
@@ -82,33 +67,25 @@ function MobileBottomNav() {
 
 function DesktopSidebar() {
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r bg-sidebar md:flex">
-      <div className="flex h-24 items-center px-6">
-        <Link to="/" aria-label="Trang chủ">
-          <BrandLogo className="h-12" />
-        </Link>
-      </div>
-      <div className="px-6 pb-4">
-        <div className="text-sm font-bold tracking-tight text-brand-green dark:text-foreground">
-          TBS TRÀ VINH PORTAL
-        </div>
-        <div className="text-xs text-muted-foreground">Cổng thông tin nội bộ</div>
-      </div>
-      <Separator />
-      <nav aria-label="Điều hướng chính" className="flex-1 space-y-1 p-3">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r bg-sidebar md:flex">
+      <Link to="/" aria-label="Trang chủ" className="flex h-16 items-center gap-3 border-b px-5 outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50">
+        <BrandLogo className="h-8" />
+        <span className="text-sm font-semibold text-muted-foreground">Trà Vinh</span>
+      </Link>
+      <nav aria-label="Điều hướng chính" className="flex-1 space-y-0.5 p-3">
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}
             end={to === "/"}
-            className="flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current=page]:bg-sidebar-primary aria-[current=page]:text-sidebar-primary-foreground"
+            className="group flex h-9 items-center gap-3 rounded-md px-3 text-sm font-medium text-sidebar-foreground/70 transition-colors outline-none hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-foreground"
           >
-            <Icon className="size-[18px]" />
+            <Icon className="size-4 group-aria-[current=page]:text-primary" />
             {label}
           </NavLink>
         ))}
       </nav>
-      <div className="p-6 text-xs text-muted-foreground">© {new Date().getFullYear()} TBS Group · Trà Vinh</div>
+      <div className="px-5 py-4 text-xs text-muted-foreground">© {new Date().getFullYear()} TBS Group</div>
     </aside>
   )
 }

@@ -19,7 +19,7 @@ export const APPS: PortalApp[] = [
     description: "Theo dõi, bảo trì và quản lý máy móc thiết bị tại xưởng.",
     url: "https://script.google.com/macros/s/AKfycbw9SeNTsTR02cwtJMW8pxsPaHBJ7p5oFyOaQVdRmjb39xVVv0LQjPN86fcr2iaL9-tm/exec",
     icon: Factory,
-    tone: "bg-gradient-to-br from-brand-green-2 to-brand-green text-brand-lime",
+    tone: "bg-brand-green text-white",
   },
   {
     id: "andon",
@@ -28,6 +28,6 @@ export const APPS: PortalApp[] = [
     description: "Báo động, ghi nhận và xử lý sự cố trên chuyền sản xuất.",
     url: "https://script.google.com/macros/s/AKfycbyCglQ3mQ-SmkLHbfq32w92--VCpsQ0XMr_sf0jlZsQ3700GORZGCPeltRFSU68y2g0/exec",
     icon: Siren,
-    tone: "bg-gradient-to-br from-brand-lime to-brand-leaf text-white",
+    tone: "bg-orange-500 text-white",
   },
 ]

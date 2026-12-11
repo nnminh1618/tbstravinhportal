@@ -8,7 +8,7 @@
 
 ## Brand TBS
 - Dùng token màu trong `src/index.css`: `brand-green` (#013D27), `brand-green-2`, `brand-lime` (#8CC111), `brand-leaf` (#4B960D) và các token shadcn (`primary`, `secondary`, `accent`...). Không hard-code mã màu trong component.
-- Font: Be Vietnam Pro. Nội dung giao diện bằng tiếng Việt.
+- Font: Inter (`@fontsource-variable/inter`). Nội dung giao diện bằng tiếng Việt.
 
 ## Mobile-first
 - Thiết kế cho điện thoại trước: thanh điều hướng dưới (mobile), sidebar (desktop ≥ md), tôn trọng safe-area (`pt-safe`, `pb-safe`).

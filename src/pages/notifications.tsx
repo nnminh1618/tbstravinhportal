@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/page-header"
 
 export function NotificationsPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-5 px-4 py-5 md:px-8 md:py-8">
+    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 md:px-8 md:py-10">
       <PageHeader title="Thông báo" description="Tin tức và thông báo nội bộ" />
       <ComingSoon
         icon={Bell}

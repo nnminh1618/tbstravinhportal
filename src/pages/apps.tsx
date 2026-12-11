@@ -10,6 +10,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty"
+import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { APPS } from "@/lib/apps"
 
@@ -34,9 +35,10 @@ export function AppsPage() {
   }, [query])
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-5 px-4 py-5 md:px-8 md:py-8">
-      <PageHeader title="Ứng dụng" description={`${APPS.length} ứng dụng nội bộ`} />
+    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 md:px-8 md:py-10">
+      <PageHeader title="Ứng dụng" description="Bấm vào biểu tượng để mở ứng dụng trong tab mới." />
 
+      {APPS.length > 8 && (
       <div className="relative">
         <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
@@ -49,9 +51,12 @@ export function AppsPage() {
           aria-label="Tìm ứng dụng"
         />
       </div>
+      )}
 
       {results.length > 0 ? (
-        <AppGrid apps={results} className="pt-1" />
+        <Card className="px-3 py-4 md:px-5">
+          <AppGrid apps={results} />
+        </Card>
       ) : (
         <Empty className="border bg-card">
           <EmptyHeader>

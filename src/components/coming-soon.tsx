@@ -1,9 +1,7 @@
 import type { LucideIcon } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import {
   Empty,
-  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
@@ -20,17 +18,14 @@ export function ComingSoon({
   description: string
 }) {
   return (
-    <Empty className="border bg-card">
+    <Empty className="border bg-card py-12">
       <EmptyHeader>
-        <EmptyMedia variant="icon" className="size-14 rounded-2xl bg-brand-lime/20 text-brand-green dark:text-brand-lime">
-          <Icon className="size-7" />
+        <EmptyMedia variant="icon" className="text-muted-foreground">
+          <Icon />
         </EmptyMedia>
-        <EmptyTitle>{title}</EmptyTitle>
+        <EmptyTitle className="text-base">{title}</EmptyTitle>
         <EmptyDescription>{description}</EmptyDescription>
       </EmptyHeader>
-      <EmptyContent>
-        <Badge variant="secondary">Đang phát triển</Badge>
-      </EmptyContent>
     </Empty>
   )
 }
