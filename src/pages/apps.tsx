@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react"
-import { SearchIcon, SearchX } from "lucide-react"
+import { LayoutGrid, SearchIcon, SearchX } from "lucide-react"
 
 import { AppGrid } from "@/components/app-card"
 import { PageHeader } from "@/components/page-header"
@@ -35,8 +35,8 @@ export function AppsPage() {
   }, [query])
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 md:px-8 md:py-10">
-      <PageHeader title="Ứng dụng" />
+    <div className="mx-auto w-full max-w-5xl space-y-4 px-4 py-5 md:space-y-6 md:px-8 md:py-8">
+      <PageHeader title="Ứng dụng" icon={LayoutGrid} />
 
       {APPS.length > 8 && (
       <div className="relative">
@@ -54,8 +54,10 @@ export function AppsPage() {
       )}
 
       {results.length > 0 ? (
-        <Card>
-          <CardContent>
+        <Card className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-card to-brand-lime/10 py-6">
+          {/* "Hình nền màn hình điện thoại": lưới chấm mờ */}
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--color-primary)_1px,transparent_1px)] [background-size:16px_16px] opacity-[0.07]" />
+          <CardContent className="relative">
             <AppGrid apps={results} />
           </CardContent>
         </Card>

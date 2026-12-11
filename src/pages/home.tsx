@@ -47,7 +47,7 @@ export function HomePage() {
           <TechWave className="absolute inset-0 [mask-image:linear-gradient(to_right,transparent_10%,black_60%)]" />
         </Suspense>
         <div className="pointer-events-none absolute -top-20 -left-16 size-56 rounded-full bg-brand-lime/15 blur-3xl" />
-        <BrandMark className="pointer-events-none absolute -right-6 -bottom-8 size-36 opacity-20 md:size-48" />
+        <BrandMark decorative className="pointer-events-none absolute -right-6 -bottom-8 size-36 opacity-20 md:size-48" />
         <div className="relative flex h-full min-h-40 flex-col justify-center space-y-3 p-5 md:min-h-52 md:p-8">
           <Badge variant="outline" className="gap-1.5 border-primary-foreground/20 bg-primary-foreground/10 font-normal text-primary-foreground/90">
             <CalendarDays />

@@ -1,10 +1,12 @@
 import { cn } from "@/lib/utils"
 
-export function BrandMark({ className }: { className?: string }) {
+/** decorative: ảnh trang trí, ẩn khỏi trình đọc màn hình */
+export function BrandMark({ className, decorative }: { className?: string; decorative?: boolean }) {
   return (
     <img
       src={`${import.meta.env.BASE_URL}logo-mark.webp`}
-      alt="TBS"
+      alt={decorative ? "" : "TBS"}
+      aria-hidden={decorative || undefined}
       className={cn("size-8 object-contain", className)}
       draggable={false}
     />

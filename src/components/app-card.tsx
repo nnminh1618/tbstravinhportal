@@ -26,14 +26,15 @@ export function AppIcon({ app }: { app: PortalApp }) {
       >
         <span
           className={cn(
-            "flex size-14 items-center justify-center rounded-2xl shadow-sm transition-transform duration-150",
+            "relative flex size-16 items-center justify-center overflow-hidden rounded-[1.25rem] shadow-lg shadow-brand-green/25 ring-1 ring-black/5 transition-transform duration-150",
             "group-hover:-translate-y-0.5 group-active:scale-95",
             app.tone
           )}
         >
-          <Icon className="size-7!" strokeWidth={1.75} />
+          <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-primary-foreground/25 to-transparent" />
+          <Icon className="relative size-8!" strokeWidth={1.75} />
         </span>
-        <span className="line-clamp-2 w-full text-center text-xs leading-tight font-medium text-foreground">
+        <span className="line-clamp-2 w-full text-center text-xs leading-tight font-semibold text-foreground">
           {app.name}
         </span>
       </a>
