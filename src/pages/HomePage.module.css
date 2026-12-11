@@ -1,0 +1,48 @@
+/* Hero cổng thông tin: nền xanh TBS, robot 3D bên phải */
+.hero {
+  overflow: hidden;
+  color: var(--mantine-color-white);
+  background:
+    radial-gradient(circle at 78% 55%, alpha(var(--mantine-color-tbsLime-6), 0.32), transparent 40%),
+    var(--mantine-color-tbsGreen-9);
+}
+
+.meta {
+  color: alpha(var(--mantine-color-white), 0.75);
+}
+
+/* Ô tìm kiếm giả: bấm mở Tìm nhanh */
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  max-width: 460px;
+  height: 52px;
+  padding: 0 var(--mantine-spacing-md);
+  border-radius: var(--mantine-radius-xl);
+  color: var(--mantine-color-gray-7);
+  background-color: var(--mantine-color-white);
+  box-shadow: var(--mantine-shadow-md);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--mantine-shadow-lg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.stage {
+  height: 200px;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    height: 320px;
+  }
+}

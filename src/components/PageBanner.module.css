@@ -1,0 +1,15 @@
+.banner {
+  color: var(--mantine-color-white);
+  background-color: var(--mantine-color-tbsGreen-9);
+}
+
+/* Vạch lime ngắn dưới tiêu đề */
+.title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin-top: var(--mantine-spacing-sm);
+  border-radius: 2px;
+  background-color: var(--mantine-color-tbsLime-6);
+}

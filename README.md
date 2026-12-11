@@ -1,6 +1,8 @@
 # TBS Trà Vinh Portal
 
-Cổng thông tin nội bộ TBS Trà Vinh – React + Vite + Tailwind CSS v4 + **shadcn/ui**, tối ưu cho mobile.
+Cổng thông tin nội bộ TBS Trà Vinh – React + Vite + **Mantine UI** + three.js, tối ưu cho điện thoại.
+
+Bản chạy thật: https://portal.tbstravinh.io.vn
 
 ## Chạy thử
 
@@ -15,23 +17,23 @@ npm run dev
 npm run build
 ```
 
-Kết quả nằm trong `dist/` – là web tĩnh, có thể đặt ở bất kỳ đâu (Vercel, IIS, Nginx, thư mục chia sẻ...). Dùng `BrowserRouter` (URL sạch như `/apps`), nên máy chủ phải rewrite mọi đường dẫn không phải file về `index.html` (Vercel: đã có `vercel.json`).
+Kết quả nằm trong `dist/` – là web tĩnh. Dùng `BrowserRouter` (URL sạch như `/apps`), nên máy chủ phải rewrite mọi đường dẫn không phải file về `index.html` (Vercel: đã có `vercel.json`).
 
 ## Cấu trúc
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| `src/pages/` | Trang Chủ, Thông báo, App, Tiện ích |
-| `src/lib/apps.ts` | **Danh sách ứng dụng** – thêm app mới ở đây |
-| `src/lib/nav.ts` | Menu điều hướng |
-| `src/components/ui/` | Component shadcn/ui |
-| `src/index.css` | Theme màu brand TBS (`--brand-green`, `--brand-lime`...) |
-
-Thêm component shadcn: `npx shadcn@latest add <tên>`.
+| `src/data/apps.ts` | **Danh sách ứng dụng** – thêm app mới ở đây |
+| `src/data/nav.ts` | Menu điều hướng |
+| `src/theme/theme.ts` | Theme Mantine, màu TBS (`tbsGreen`, `tbsLime`) |
+| `src/layout/` | Khung cổng thông tin: header menu ngang (ngăn kéo trên điện thoại), chân trang, Tìm nhanh (Ctrl/⌘ + K) |
+| `src/components/` | `BrandLockup`, `PageBanner`, `Reveal`, `AppCard`/`AppGrid`, `EmptyCard`, `LiveClock` |
+| `src/three/` | Cảnh 3D (three.js, tải lười): robot vẫy tay, mèo cam 404 |
+| `src/pages/` | Trang chủ, Ứng dụng, Thông báo, Tiện ích, 404 |
 
 ## Thêm ứng dụng
 
-Thêm một mục vào `APPS` trong `src/lib/apps.ts`. Bấm vào ứng dụng sẽ mở link gốc trong tab mới.
+Thêm một mục vào `APPS` trong `src/data/apps.ts`. Bấm vào ứng dụng sẽ mở link gốc trong tab mới.
 
 ## Deploy
 

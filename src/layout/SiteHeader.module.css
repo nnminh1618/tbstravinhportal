@@ -1,0 +1,48 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background-color: alpha(var(--mantine-color-white), 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+}
+
+.inner {
+  height: 72px;
+}
+
+/* Menu ngang: gạch chân xanh trượt theo mục đang chọn */
+.nav {
+  position: relative;
+}
+
+.link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--mantine-spacing-md);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+  color: var(--mantine-color-gray-7);
+  transition: color 150ms ease;
+
+  &:hover {
+    color: var(--mantine-color-black);
+  }
+
+  &[data-active] {
+    font-weight: 600;
+    color: var(--mantine-primary-color-filled);
+  }
+}
+
+.indicator {
+  top: auto !important;
+  bottom: -1px;
+  height: 3px !important;
+  border-radius: 3px 3px 0 0;
+  background-color: var(--mantine-color-tbsLime-6);
+}
