@@ -1,21 +1,20 @@
+import { Suspense } from "react"
 import { Link } from "react-router-dom"
 import { ArrowRight, Bell, CalendarDays, LayoutGrid, Sparkles, type LucideIcon } from "lucide-react"
 
 import { AppItem } from "@/components/app-card"
-import { BrandMark } from "@/components/brand-logo"
+import { LeafField } from "@/components/three"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
   CardAction,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
 import {
   Empty,
-  EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
@@ -42,23 +41,20 @@ export function HomePage() {
   return (
     <div className="mx-auto w-full max-w-5xl space-y-4 px-4 py-5 md:space-y-6 md:px-8 md:py-8">
       {/* Lời chào */}
-      <Card className="relative gap-0 overflow-hidden border-0 bg-gradient-to-br from-brand-green to-brand-green-2 py-0 text-primary-foreground shadow-md">
+      <Card className="relative min-h-40 gap-0 overflow-hidden border-0 bg-gradient-to-br from-brand-green to-brand-green-2 py-0 text-primary-foreground shadow-md md:min-h-52">
         <div className="pointer-events-none absolute -top-20 -left-16 size-56 rounded-full bg-brand-lime/15 blur-3xl" />
-        <BrandMark className="pointer-events-none absolute -right-6 -bottom-8 size-36 opacity-20 md:size-48" />
-        <div className="relative space-y-3 p-5 md:p-7">
+        <Suspense fallback={null}>
+          <LeafField className="absolute inset-0" />
+        </Suspense>
+        <div className="relative flex h-full min-h-40 flex-col justify-center space-y-3 p-5 md:min-h-52 md:p-8">
           <Badge variant="outline" className="gap-1.5 border-primary-foreground/20 bg-primary-foreground/10 font-normal text-primary-foreground/90">
             <CalendarDays />
             <span className="first-letter:uppercase">{today}</span>
           </Badge>
-          <div className="space-y-1">
-            <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-              {greeting(now)}
-              <span className="text-brand-lime">.</span>
-            </h1>
-            <p className="text-sm text-primary-foreground/75">
-              Chào mừng đến cổng thông tin nội bộ TBS Trà Vinh.
-            </p>
-          </div>
+          <h1 className="text-2xl font-semibold tracking-tight md:text-4xl">
+            {greeting(now)}
+            <span className="text-brand-lime">.</span>
+          </h1>
         </div>
       </Card>
 
@@ -71,7 +67,6 @@ export function HomePage() {
             </span>
             Ứng dụng
           </CardTitle>
-          <CardDescription>Mở nhanh các hệ thống nội bộ</CardDescription>
           <CardAction>
             <Button asChild size="sm">
               <Link to="/app">
@@ -92,19 +87,15 @@ export function HomePage() {
       <div className="grid gap-4 md:grid-cols-2 md:gap-6">
         <PlaceholderCard
           title="Thông báo mới"
-          description="Tin tức từ ban lãnh đạo và các phòng ban"
           to="/thong-bao"
           icon={Bell}
           emptyTitle="Chưa có thông báo"
-          emptyDescription="Thông báo mới sẽ hiển thị tại đây."
         />
         <PlaceholderCard
           title="Tiện ích"
-          description="Công cụ hỗ trợ công việc hằng ngày"
           to="/tien-ich"
           icon={Sparkles}
           emptyTitle="Sắp ra mắt"
-          emptyDescription="Các tiện ích nội bộ đang được xây dựng."
         />
       </div>
     </div>
@@ -113,18 +104,14 @@ export function HomePage() {
 
 function PlaceholderCard({
   title,
-  description,
   to,
   icon: Icon,
   emptyTitle,
-  emptyDescription,
 }: {
   title: string
-  description: string
   to: string
   icon: LucideIcon
   emptyTitle: string
-  emptyDescription: string
 }) {
   return (
     <Card>
@@ -135,7 +122,6 @@ function PlaceholderCard({
           </span>
           {title}
         </CardTitle>
-        <CardDescription>{description}</CardDescription>
         <CardAction>
           <Button asChild variant="ghost" size="icon" className="size-8 text-primary hover:bg-primary/10 hover:text-primary" aria-label={`Mở ${title}`}>
             <Link to={to}>
@@ -145,13 +131,12 @@ function PlaceholderCard({
         </CardAction>
       </CardHeader>
       <CardContent>
-        <Empty className="rounded-lg border border-dashed bg-muted/30 p-6 md:p-6">
+        <Empty className="gap-3 rounded-lg border border-dashed bg-muted/30 p-6 md:p-6">
           <EmptyHeader>
             <EmptyMedia variant="icon" className="bg-primary/10 text-primary">
               <Icon />
             </EmptyMedia>
-            <EmptyTitle className="text-sm">{emptyTitle}</EmptyTitle>
-            <EmptyDescription className="text-xs">{emptyDescription}</EmptyDescription>
+            <EmptyTitle className="text-sm font-normal text-muted-foreground">{emptyTitle}</EmptyTitle>
           </EmptyHeader>
         </Empty>
       </CardContent>

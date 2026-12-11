@@ -21,7 +21,7 @@ export function AppIcon({ app }: { app: PortalApp }) {
         href={app.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${app.name} – ${app.fullName} (mở trong tab mới)`}
+        aria-label={app.fullName}
         title={app.fullName}
       >
         <span
@@ -50,7 +50,7 @@ export function AppItem({ app }: { app: PortalApp }) {
         href={app.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${app.name} – ${app.fullName} (mở trong tab mới)`}
+        aria-label={app.fullName}
       >
         <ItemMedia className={cn("size-11 rounded-xl shadow-sm", app.tone)}>
           <Icon className="size-5" strokeWidth={2} />

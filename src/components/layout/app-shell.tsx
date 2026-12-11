@@ -1,7 +1,8 @@
 import { useEffect } from "react"
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
 
-import { BrandLogo, BrandMark } from "@/components/brand-logo"
+import { BrandLogo } from "@/components/brand-logo"
+import { Separator } from "@/components/ui/separator"
 import { NAV_ITEMS } from "@/lib/nav"
 
 export function AppShell() {
@@ -31,13 +32,9 @@ function MobileHeader() {
     <header className="pt-safe sticky top-0 z-40 border-b bg-background/90 backdrop-blur-lg supports-[backdrop-filter]:bg-background/75 md:hidden">
       <div className="pl-safe pr-safe flex h-14 items-center">
         <Link to="/" className="flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50" aria-label="Trang chủ">
-          <span className="flex size-9 items-center justify-center rounded-lg border bg-card shadow-xs">
-            <BrandMark className="size-6" />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-sm font-semibold">TBS Trà Vinh</span>
-            <span className="block text-xs text-muted-foreground">Cổng thông tin nội bộ</span>
-          </span>
+          <BrandLogo className="h-8" />
+          <Separator orientation="vertical" className="h-5!" />
+          <span className="text-sm font-semibold">Trà Vinh</span>
         </Link>
       </div>
     </header>
@@ -77,15 +74,11 @@ function DesktopSidebar() {
         <Link
           to="/"
           aria-label="Trang chủ"
-          className="flex items-center gap-3 rounded-lg p-2 outline-none hover:bg-sidebar-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="flex h-14 items-center gap-3 rounded-lg px-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
-          <span className="flex size-10 items-center justify-center rounded-lg border bg-card shadow-xs">
-            <BrandMark className="size-7" />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-sm font-semibold">TBS Trà Vinh</span>
-            <span className="block text-xs text-muted-foreground">Cổng thông tin nội bộ</span>
-          </span>
+          <BrandLogo className="h-9" />
+          <Separator orientation="vertical" className="h-6!" />
+          <span className="text-sm font-semibold">Trà Vinh</span>
         </Link>
       </div>
       <nav aria-label="Điều hướng chính" className="flex-1 space-y-0.5 px-3">
@@ -102,14 +95,7 @@ function DesktopSidebar() {
           </NavLink>
         ))}
       </nav>
-      <div className="m-3 flex items-center gap-3 rounded-lg border bg-card p-3 shadow-xs">
-        <BrandLogo className="h-6" />
-        <span className="text-xs leading-tight text-muted-foreground">
-          © {new Date().getFullYear()} TBS Group
-          <br />
-          Nhà máy Trà Vinh
-        </span>
-      </div>
+      <div className="px-6 py-4 text-xs text-muted-foreground">© {new Date().getFullYear()} TBS Group</div>
     </aside>
   )
 }

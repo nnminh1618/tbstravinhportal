@@ -8,7 +8,15 @@
 
 ## Brand TBS
 - Dùng token màu trong `src/index.css`: `brand-green` (#013D27), `brand-green-2`, `brand-lime` (#8CC111), `brand-leaf` (#4B960D) và các token shadcn (`primary`, `secondary`, `accent`...). Không hard-code mã màu trong component.
+- Màu: nền, viền, chữ dùng xám trung tính (không ám xanh); xanh TBS là màu nhấn (hero, nút chính, mục đang chọn, ô icon).
+- Logo: header và sidebar dùng **logo đầy đủ** (`BrandLogo`, `logo-tbs.webp`). Logo không chữ (`BrandMark`, `logo-mark.webp`) chỉ dùng cho favicon / icon web.
 - Font: Inter (`@fontsource-variable/inter`). Nội dung giao diện bằng tiếng Việt.
+
+## Nội dung
+- Ngắn gọn: bỏ câu mô tả thừa hoặc hiển nhiên (vd "mở trong tab mới", "2 ứng dụng", câu chào mừng, phụ đề lặp lại tiêu đề).
+
+## 3D
+- Dùng `three.js` qua `src/components/three/` (lazy-load, tôn trọng `prefers-reduced-motion`, dừng khi khuất màn hình). Hiện có ở Trang chủ và trang 404.
 
 ## Mobile-first
 - Thiết kế cho điện thoại trước: thanh điều hướng dưới (mobile), sidebar (desktop ≥ md), tôn trọng safe-area (`pt-safe`, `pb-safe`).

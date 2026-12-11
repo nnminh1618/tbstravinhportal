@@ -1,8 +1,9 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
+import { BrowserRouter, Route, Routes } from "react-router-dom"
 
 import { AppShell } from "@/components/layout/app-shell"
 import { AppsPage } from "@/pages/apps"
 import { HomePage } from "@/pages/home"
+import { NotFoundPage } from "@/pages/not-found"
 import { NotificationsPage } from "@/pages/notifications"
 import { UtilitiesPage } from "@/pages/utilities"
 
@@ -16,7 +17,7 @@ export default function App() {
           <Route path="thong-bao" element={<NotificationsPage />} />
           <Route path="app" element={<AppsPage />} />
           <Route path="tien-ich" element={<UtilitiesPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

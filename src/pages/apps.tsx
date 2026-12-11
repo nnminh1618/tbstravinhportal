@@ -10,7 +10,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { APPS } from "@/lib/apps"
 
@@ -36,7 +36,7 @@ export function AppsPage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 md:px-8 md:py-10">
-      <PageHeader title="Ứng dụng" description="Các hệ thống nội bộ của nhà máy" />
+      <PageHeader title="Ứng dụng" />
 
       {APPS.length > 8 && (
       <div className="relative">
@@ -55,10 +55,6 @@ export function AppsPage() {
 
       {results.length > 0 ? (
         <Card>
-          <CardHeader>
-            <CardTitle>Tất cả ứng dụng</CardTitle>
-            <CardDescription>{results.length} ứng dụng · mở trong tab mới</CardDescription>
-          </CardHeader>
           <CardContent>
             <AppGrid apps={results} />
           </CardContent>
