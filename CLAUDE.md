@@ -14,7 +14,7 @@
 - Font: Inter (`@fontsource-variable/inter`). Nội dung giao diện bằng tiếng Việt.
 
 ## Nội dung
-- Gọn chữ nhưng không đơn điệu; đẹp nhờ **cấu trúc chuẩn shadcn** (Sidebar inset, Breadcrumb, Card header/action, Item, Empty), không nhờ hiệu ứng. Tránh kiểu "vibe code": gradient chồng lớp, blur/glow, bóng màu, lưới chấm, watermark.
+- Gọn chữ nhưng không đơn điệu; đẹp nhờ **cấu trúc chuẩn shadcn** (Sidebar inset, Breadcrumb, Card header/action, Item, Empty), không nhờ hiệu ứng. Giữ **nền thương hiệu** cho khối lời chào và đầu trang con (xanh TBS chuyển màu + logo chìm + vệt lime + 3D ở trang chủ); phần còn lại sạch, không rải hiệu ứng khắp nơi (lưới chấm, bóng màu, bóng loáng).
 - Ngắn gọn: bỏ câu mô tả thừa hoặc hiển nhiên (vd "mở trong tab mới", "2 ứng dụng", câu chào mừng, phụ đề lặp lại tiêu đề).
 
 ## 3D

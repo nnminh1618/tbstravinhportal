@@ -54,7 +54,7 @@ export function AppsPage() {
       )}
 
       {results.length > 0 ? (
-        <Card>
+        <Card className="bg-gradient-to-br from-primary/5 via-card to-brand-lime/10 py-6">
           <CardContent>
             <AppGrid apps={results} />
           </CardContent>

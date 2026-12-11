@@ -1,20 +1,21 @@
 import { Suspense } from "react"
 import { Link } from "react-router-dom"
-import { ArrowRight, Bell, LayoutGrid, Sparkles, type LucideIcon } from "lucide-react"
+import { ArrowRight, Bell, CalendarDays, LayoutGrid, Sparkles, type LucideIcon } from "lucide-react"
 
 import { AppItem } from "@/components/app-card"
+import { BrandMark } from "@/components/brand-logo"
 import { CardIcon } from "@/components/page-header"
 import { TechWave } from "@/components/three"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
   CardAction,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { APPS } from "@/lib/apps"
 
 function greeting(date: Date) {
@@ -36,17 +37,26 @@ export function HomePage() {
 
   return (
     <div className="flex flex-col gap-4 p-4 md:gap-6 md:p-6">
-      {/* Lời chào + hiệu ứng 3D */}
-      <Card className="relative overflow-hidden border-primary bg-primary text-primary-foreground">
+      {/* Lời chào: nền xanh TBS + sóng 3D */}
+      <Card className="relative min-h-40 gap-0 overflow-hidden border-0 bg-gradient-to-br from-brand-green to-brand-green-2 py-0 text-primary-foreground shadow-md md:min-h-52">
         <Suspense fallback={null}>
-          <TechWave className="absolute inset-0 [mask-image:linear-gradient(to_right,transparent_15%,black_65%)]" />
+          <TechWave className="absolute inset-0 [mask-image:linear-gradient(to_right,transparent_10%,black_60%)]" />
         </Suspense>
-        <CardHeader className="relative py-6 md:py-10">
-          <CardDescription className="text-primary-foreground/70 first-letter:uppercase">{today}</CardDescription>
-          <CardTitle className="text-2xl font-semibold tracking-tight md:text-3xl">{greeting(now)}
+        <div className="pointer-events-none absolute -top-20 -left-16 size-56 rounded-full bg-brand-lime/15 blur-3xl" />
+        <BrandMark decorative className="pointer-events-none absolute -right-6 -bottom-8 size-36 opacity-20 md:size-48" />
+        <div className="relative flex h-full min-h-40 flex-col justify-center gap-3 p-5 md:min-h-52 md:p-8">
+          <Badge
+            variant="outline"
+            className="gap-1.5 border-primary-foreground/20 bg-primary-foreground/10 font-normal text-primary-foreground/90"
+          >
+            <CalendarDays />
+            <span className="first-letter:uppercase">{today}</span>
+          </Badge>
+          <h1 className="text-2xl font-semibold tracking-tight md:text-4xl">
+            {greeting(now)}
             <span className="text-brand-lime">.</span>
-          </CardTitle>
-        </CardHeader>
+          </h1>
+        </div>
       </Card>
 
       <Card>
@@ -56,9 +66,9 @@ export function HomePage() {
             Ứng dụng
           </CardTitle>
           <CardAction>
-            <Button asChild variant="outline" size="sm">
+            <Button asChild size="sm">
               <Link to="/app">
-                Xem tất cả
+                Tất cả
                 <ArrowRight />
               </Link>
             </Button>
@@ -106,8 +116,11 @@ function PlaceholderCard({
         </CardAction>
       </CardHeader>
       <CardContent>
-        <Empty className="border border-dashed p-6 md:p-8">
+        <Empty className="border border-dashed bg-muted/40 p-6 md:p-8">
           <EmptyHeader>
+            <EmptyMedia variant="icon" className="bg-primary/10 text-primary">
+              <Icon />
+            </EmptyMedia>
             <EmptyTitle className="text-sm font-normal text-muted-foreground">{emptyTitle}</EmptyTitle>
           </EmptyHeader>
         </Empty>
