@@ -18,4 +18,5 @@
 
 ## Build & deploy
 - `npm run dev`, `npm run build` (kết quả ở `dist/`).
-- Deploy: Vercel, tự động khi push lên GitHub. Dùng `HashRouter` nên không cần cấu hình rewrite.
+- Nhánh chính: `main`.
+- Deploy: Vercel CLI – `vercel --prod` (lần đầu `vercel login` rồi `vercel` để liên kết project). Dùng `HashRouter` nên không cần cấu hình rewrite.

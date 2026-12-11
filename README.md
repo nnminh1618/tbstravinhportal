@@ -35,4 +35,10 @@ Thêm một mục vào `APPS` trong `src/lib/apps.ts`. Bấm vào ứng dụng s
 
 ## Deploy
 
-Dự án được deploy trên **Vercel**, tự động build mỗi khi push lên GitHub (Framework: Vite, Output: `dist`).
+Deploy lên **Vercel** bằng Vercel CLI (Framework: Vite, Output: `dist`):
+
+```bash
+npm i -g vercel
+vercel login
+vercel --prod
+```
