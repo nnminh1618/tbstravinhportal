@@ -19,7 +19,7 @@ export default function WavingRobot() {
     const shell = new THREE.Color(0xffffff)
     const trim = new THREE.Color(0xd4d4d8)
     const visorColor = new THREE.Color(0x1f2a24)
-    const green = brandColor("tbs-green-light")
+    const lime = brandColor("tbs-lime")
     const glow = brandColor("tbs-lime-light")
 
     camera.position.set(0, 0.2, 6.9)
@@ -35,7 +35,7 @@ export default function WavingRobot() {
     const body = new THREE.Mesh(new RoundedBoxGeometry(1.5, 1.25, 1.05, 6, 0.32), plastic(shell))
     body.position.y = -0.95
     robot.add(body)
-    const badge = new THREE.Mesh(new THREE.CircleGeometry(0.26, 32), plastic(green))
+    const badge = new THREE.Mesh(new THREE.CircleGeometry(0.26, 32), plastic(lime))
     badge.position.set(0, -0.85, 0.53)
     robot.add(badge)
     const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), light(glow))
@@ -72,7 +72,7 @@ export default function WavingRobot() {
     head.add(mouth)
 
     for (const side of [-1, 1]) {
-      const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.16, 24), plastic(green))
+      const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.16, 24), plastic(lime))
       ear.rotation.z = Math.PI / 2
       ear.position.x = side * 1.0
       head.add(ear)
@@ -96,7 +96,7 @@ export default function WavingRobot() {
       shoulder.position.set(side * 0.86, -0.55, 0)
       const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.62, 6, 12), plastic(shell))
       arm.position.y = -0.42
-      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 16), plastic(green))
+      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 16), plastic(lime))
       hand.position.y = -0.86
       shoulder.add(arm, hand)
       robot.add(shoulder)
@@ -108,7 +108,7 @@ export default function WavingRobot() {
     restArm.rotation.z = -ARM_DOWN
 
     // Bóng dưới chân
-    const shadowMaterial = new THREE.MeshBasicMaterial({ color: green, transparent: true, opacity: 0.16, depthWrite: false })
+    const shadowMaterial = new THREE.MeshBasicMaterial({ color: lime, transparent: true, opacity: 0.16, depthWrite: false })
     const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.2, 40), shadowMaterial)
     shadow.rotation.x = -Math.PI / 2
     shadow.position.y = -2.2
@@ -129,9 +129,9 @@ export default function WavingRobot() {
         restArm.rotation.z = -ARM_DOWN - Math.sin(t * 1.6) * 0.05
 
         // Cả người và đầu quay theo con trỏ, nghiêng đầu khi vẫy
-        robot.rotation.y = p.x * 0.35
-        head.rotation.y = p.x * 0.25
-        head.rotation.x = -p.y * 0.15
+        robot.rotation.y = p.x * 0.4
+        head.rotation.y = p.x * 0.4
+        head.rotation.x = -p.y * 0.25
         head.rotation.z = waving ? Math.sin(t * 4.5) * 0.06 : 0
 
         // Chớp mắt ở cuối mỗi chu kỳ 4 giây (t = 0 mắt mở)

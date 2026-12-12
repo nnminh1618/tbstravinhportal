@@ -1,18 +1,16 @@
 import { Sparkles } from "@gravity-ui/icons"
+import { Card } from "@heroui/react"
 
-import { EmptyCard } from "@/components/EmptyCard"
-import { PageHeader } from "@/components/PageHeader"
-import { Reveal } from "@/components/Reveal"
+import { Notice } from "@/components/Notice"
+import { PageTitle } from "@/components/PageTitle"
 
 export function UtilitiesPage() {
   return (
-    <div className="flex flex-col gap-6">
-      <Reveal>
-        <PageHeader title="Tiện ích" icon={Sparkles} />
-      </Reveal>
-      <Reveal order={1}>
-        <EmptyCard icon={Sparkles} message="Tiện ích sắp ra mắt" />
-      </Reveal>
-    </div>
+    <>
+      <PageTitle>Tiện ích</PageTitle>
+      <Card className="motion-safe:animate-rise">
+        <Notice icon={Sparkles}>Sắp ra mắt</Notice>
+      </Card>
+    </>
   )
 }

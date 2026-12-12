@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react"
 import * as THREE from "three"
 
-export type ScenePointer = { x: number; y: number }
+type ScenePointer = { x: number; y: number }
 
 export type SceneHandle = {
   /** t: giây kể từ khi bắt đầu; pointer: -1..1, đã làm mượt */
@@ -9,7 +9,7 @@ export type SceneHandle = {
 }
 
 /** Màu thương hiệu lấy từ biến CSS của theme (styles.css) */
-export function brandColor(name: "tbs-green" | "tbs-green-light" | "tbs-lime" | "tbs-lime-light") {
+export function brandColor(name: "tbs-lime" | "tbs-lime-light") {
   return new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim())
 }
 
@@ -81,6 +81,14 @@ export function useThreeScene(setup: (scene: THREE.Scene, camera: THREE.Perspect
       renderer.render(scene, camera)
     }
 
+    // Giảm chuyển động: một khung tĩnh theo vị trí chuột hiện tại (không làm mượt, t = 0)
+    const drawStill = () => {
+      pointer.x = target.x
+      pointer.y = target.y
+      handle.update(0, pointer)
+      renderer.render(scene, camera)
+    }
+
     let size = ""
     const resize = () => {
       const { width, height } = host.getBoundingClientRect()
@@ -89,7 +97,7 @@ export function useThreeScene(setup: (scene: THREE.Scene, camera: THREE.Perspect
       renderer.setSize(width, height)
       camera.aspect = width / height
       camera.updateProjectionMatrix()
-      if (reducedMotion) render(0)
+      if (reducedMotion) drawStill()
     }
 
     let visible = true
@@ -98,12 +106,27 @@ export function useThreeScene(setup: (scene: THREE.Scene, camera: THREE.Perspect
     ro.observe(host)
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
+      // Giảm chuyển động: hiện lại thì vẽ ngay theo vị trí chuột mới nhất
+      if (visible && reducedMotion) drawStill()
     })
     io.observe(host)
     resize()
 
+    // Giảm chuyển động: không chạy vòng lặp (không lơ lửng, không tự vẫy), nhưng vẫn quay theo con trỏ –
+    // chuyển động do người dùng chủ động – vẽ lại một khung mỗi lần chuột di chuyển.
+    let frame = 0
+    const onPointerStill = (e: PointerEvent) => {
+      onPointer(e)
+      if (frame || !visible) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        drawStill()
+      })
+    }
+    const pointerListener = reducedMotion ? onPointerStill : onPointer
+    window.addEventListener("pointermove", pointerListener, { passive: true })
+
     if (!reducedMotion) {
-      window.addEventListener("pointermove", onPointer, { passive: true })
       renderer.setAnimationLoop((time) => {
         timer.update(time)
         if (visible && !document.hidden) render(timer.getElapsed())
@@ -114,7 +137,8 @@ export function useThreeScene(setup: (scene: THREE.Scene, camera: THREE.Perspect
       renderer.setAnimationLoop(null)
       ro.disconnect()
       io.disconnect()
-      window.removeEventListener("pointermove", onPointer)
+      cancelAnimationFrame(frame)
+      window.removeEventListener("pointermove", pointerListener)
       disposeScene(scene)
       renderer.dispose()
       renderer.forceContextLoss()

@@ -1,18 +1,15 @@
-import { Bell } from "@gravity-ui/icons"
+import { Card } from "@heroui/react"
 
-import { EmptyCard } from "@/components/EmptyCard"
-import { PageHeader } from "@/components/PageHeader"
-import { Reveal } from "@/components/Reveal"
+import { NoNotices } from "@/components/Notice"
+import { PageTitle } from "@/components/PageTitle"
 
 export function NotificationsPage() {
   return (
-    <div className="flex flex-col gap-6">
-      <Reveal>
-        <PageHeader title="Thông báo" icon={Bell} />
-      </Reveal>
-      <Reveal order={1}>
-        <EmptyCard icon={Bell} message="Chưa có thông báo" />
-      </Reveal>
-    </div>
+    <>
+      <PageTitle>Thông báo</PageTitle>
+      <Card className="motion-safe:animate-rise">
+        <NoNotices />
+      </Card>
+    </>
   )
 }

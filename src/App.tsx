@@ -1,7 +1,7 @@
-import { Route, Routes, useHref, useNavigate } from "react-router-dom"
+import { Route, Routes, useNavigate } from "react-router-dom"
 import { RouterProvider } from "@heroui/react"
 
-import { AppLayout } from "@/layout/AppLayout"
+import { AppShell } from "@/layout/AppShell"
 import { AppsPage } from "@/pages/AppsPage"
 import { HomePage } from "@/pages/HomePage"
 import { NotFoundPage } from "@/pages/NotFoundPage"
@@ -11,11 +11,12 @@ import { UtilitiesPage } from "@/pages/UtilitiesPage"
 export function App() {
   const navigate = useNavigate()
 
-  // Link/Button có href của HeroUI điều hướng qua router, không tải lại trang
+  // Link/Tab có href của HeroUI điều hướng qua router, không tải lại trang.
+  // Không truyền useHref: hook đó biến URL ngoài (link app) thành đường dẫn tương đối.
   return (
-    <RouterProvider navigate={navigate} useHref={useHref}>
+    <RouterProvider navigate={navigate}>
       <Routes>
-        <Route element={<AppLayout />}>
+        <Route element={<AppShell />}>
           <Route index element={<HomePage />} />
           <Route path="notifications" element={<NotificationsPage />} />
           <Route path="apps" element={<AppsPage />} />

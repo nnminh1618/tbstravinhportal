@@ -25,11 +25,12 @@ Kết quả nằm trong `dist/` – là web tĩnh. Dùng `BrowserRouter` (URL s�
 | --- | --- |
 | `src/data/apps.ts` | **Danh sách ứng dụng** – thêm app mới ở đây |
 | `src/data/nav.ts` | Menu điều hướng |
-| `src/styles.css` | Tailwind + HeroUI, màu TBS (`tbs-green`, `tbs-lime`), theme |
-| `src/layout/` | Khung: sidebar (máy tính), header + thanh điều hướng dưới (điện thoại) |
-| `src/components/` | `BrandLockup`, `PageHeader`, `Reveal`, `AppIcon`, `EmptyCard`, `LiveClock` |
+| `src/data/greetings.ts` | Lời chào theo buổi + câu chúc (5 câu mỗi buổi, đổi theo ngày) |
+| `src/styles.css` | Tailwind + HeroUI, màu TBS (`tbs-green`, `tbs-green-bright`, `tbs-lime`, `tbs-lime-light`), theme HeroUI |
+| `src/layout/` | `AppShell` (sidebar máy tính, bottom bar điện thoại), `MainNav` (HeroUI Tabs) |
+| `src/components/` | `Brand`, `Hero`, `useNow`, `PageTitle`, `AppGrid` (lưới icon app), `Notice`/`NoNotices` (EmptyState) |
 | `src/three/` | Cảnh 3D (three.js, tải lười): robot vẫy tay, mèo cam 404 |
-| `src/pages/` | Trang chủ, Ứng dụng, Thông báo, Tiện ích, 404 |
+| `src/pages/` | Trang chủ, Thông báo, Apps, Tiện ích, 404 |
 
 ## Thêm ứng dụng
 

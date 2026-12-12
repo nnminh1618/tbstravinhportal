@@ -1,35 +1,33 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
-/* Màu thương hiệu TBS – nguồn duy nhất cho cả giao diện lẫn cảnh 3D (static: luôn xuất biến để three.js đọc) */
+/* Màu thương hiệu TBS – nguồn duy nhất cho giao diện lẫn cảnh 3D (static: luôn xuất biến để three.js đọc) */
 @theme static {
-  --color-tbs-green: #013d27; /* chữ "TBS" trong logo */
-  --color-tbs-green-light: #117447;
-  --color-tbs-lime: #8cc111; /* lá trong logo */
-  --color-tbs-lime-light: #a1d636;
+  --color-tbs-green: #033e2b;
+  --color-tbs-green-bright: #0b6b47; /* quầng sáng nền hero */
+  --color-tbs-lime: #91bf3e;
+  --color-tbs-lime-light: #c4e08f; /* lime nhạt cho mắt/đèn robot phát sáng */
 }
 
 @theme {
   --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
 
-  --animate-reveal: reveal 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-
-  @keyframes reveal {
+  /* Khối nội dung trồi lên khi vào trang (chỉ dùng kèm motion-safe:) */
+  --animate-rise: rise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(14px);
     }
   }
 }
 
-/* Theme HeroUI: xanh TBS làm màu nhấn, bo góc mềm */
+/* Theme HeroUI mặc định, chỉ đổi màu nhấn sang xanh TBS */
 @layer theme {
   :root {
     --accent: var(--color-tbs-green);
     --accent-foreground: var(--white);
-    --focus: var(--color-tbs-green-light);
     --link: var(--color-tbs-green);
-    --radius: 0.625rem;
   }
 }
 
@@ -37,4 +35,23 @@
   html {
     -webkit-tap-highlight-color: transparent;
   }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Nền công nghệ của hero: lưới mảnh trắng + quầng sáng lime/xanh trên nền xanh đậm TBS */
+.hero-tech {
+  background-color: var(--color-tbs-green);
+  background-image:
+    radial-gradient(28rem 18rem at 85% 110%, color-mix(in oklab, var(--color-tbs-lime) 35%, transparent), transparent 70%),
+    radial-gradient(30rem 20rem at 0% 0%, color-mix(in oklab, var(--color-tbs-green-bright) 70%, transparent), transparent 70%),
+    linear-gradient(color-mix(in oklab, white 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, white 7%, transparent) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    28px 28px,
+    28px 28px;
 }
