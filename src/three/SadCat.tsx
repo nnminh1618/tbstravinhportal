@@ -1,7 +1,6 @@
 import * as THREE from "three"
-import { useMantineTheme } from "@mantine/core"
 
-import { addLights, toonGradient, useThreeScene } from "./useThreeScene"
+import { toonGradient, useThreeScene } from "./useThreeScene"
 
 const TEAR_CYCLE = 3.2
 /** Góc cụp tai (radian): tai rủ sang hai bên */
@@ -12,21 +11,19 @@ const EAR_DROOP = 1.45
  * thỉnh thoảng rơi nước mắt, thở dài, đuôi phe phẩy chậm, liếc theo con trỏ.
  */
 export default function SadCat() {
-  const { colors, white } = useMantineTheme()
-
   const ref = useThreeScene((scene, camera) => {
-    const fur = new THREE.Color(colors.orange[5])
-    const stripe = new THREE.Color(colors.orange[8])
-    const cream = new THREE.Color(colors.orange[0])
-    const pink = new THREE.Color(colors.pink[3])
-    const ink = new THREE.Color(colors.dark[8])
-    const shine = new THREE.Color(white)
-    const tearColor = new THREE.Color(colors.blue[3])
-    const whisker = new THREE.Color(colors.gray[6])
+    // Bảng màu riêng của nhân vật mèo cam (không thuộc thương hiệu)
+    const fur = new THREE.Color(0xfd7e14)
+    const stripe = new THREE.Color(0xd9480f)
+    const cream = new THREE.Color(0xfff4e6)
+    const pink = new THREE.Color(0xfaa2c1)
+    const ink = new THREE.Color(0x1f1f23)
+    const shine = new THREE.Color(0xffffff)
+    const tearColor = new THREE.Color(0x74c0fc)
+    const whisker = new THREE.Color(0x868e96)
 
     camera.position.set(0, 0.5, 7)
     camera.lookAt(0, 0.4, 0)
-    addLights(scene, white)
 
     const gradient = toonGradient()
     const toon = (color: THREE.Color) => new THREE.MeshToonMaterial({ color, gradientMap: gradient })
@@ -201,5 +198,5 @@ export default function SadCat() {
     }
   })
 
-  return <div ref={ref} style={{ width: "100%", height: "100%", pointerEvents: "none" }} />
+  return <div ref={ref} className="pointer-events-none size-full" />
 }

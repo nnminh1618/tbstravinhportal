@@ -1,6 +1,6 @@
 import { Component, Suspense, type ReactNode } from "react"
 
-/** Bọc cảnh 3D tải lười: lỗi tải chunk hay WebGL chỉ làm mất cảnh, không làm hỏng trang */
+/** Bọc cảnh 3D tải lười: lỗi tải chunk chỉ làm mất cảnh, không làm hỏng trang */
 export class Scene3D extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
 

@@ -1,6 +1,6 @@
 # TBS Trà Vinh Portal
 
-Cổng thông tin nội bộ TBS Trà Vinh – React + Vite + **Mantine UI** + three.js, tối ưu cho điện thoại.
+Cổng thông tin nội bộ TBS Trà Vinh – React + Vite + **HeroUI v3** (Tailwind CSS v4) + three.js, tối ưu cho điện thoại.
 
 Bản chạy thật: https://portal.tbstravinh.io.vn
 
@@ -25,9 +25,9 @@ Kết quả nằm trong `dist/` – là web tĩnh. Dùng `BrowserRouter` (URL s�
 | --- | --- |
 | `src/data/apps.ts` | **Danh sách ứng dụng** – thêm app mới ở đây |
 | `src/data/nav.ts` | Menu điều hướng |
-| `src/theme/theme.ts` | Theme Mantine, màu TBS (`tbsGreen`, `tbsLime`) |
-| `src/layout/` | Khung cổng thông tin: header menu ngang (ngăn kéo trên điện thoại), chân trang, Tìm nhanh (Ctrl/⌘ + K) |
-| `src/components/` | `BrandLockup`, `PageBanner`, `Reveal`, `AppCard`/`AppGrid`, `EmptyCard`, `LiveClock` |
+| `src/styles.css` | Tailwind + HeroUI, màu TBS (`tbs-green`, `tbs-lime`), theme |
+| `src/layout/` | Khung: sidebar (máy tính), header + thanh điều hướng dưới (điện thoại) |
+| `src/components/` | `BrandLockup`, `PageHeader`, `Reveal`, `AppIcon`, `EmptyCard`, `LiveClock` |
 | `src/three/` | Cảnh 3D (three.js, tải lười): robot vẫy tay, mèo cam 404 |
 | `src/pages/` | Trang chủ, Ứng dụng, Thông báo, Tiện ích, 404 |
 

@@ -1,8 +1,7 @@
 import * as THREE from "three"
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js"
-import { useMantineTheme } from "@mantine/core"
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js"
 
-import { addLights, useThreeScene } from "./useThreeScene"
+import { brandColor, useThreeScene } from "./useThreeScene"
 
 /** Chu kỳ vẫy tay (giây): vẫy trong WAVE_FOR giây đầu, rồi hạ tay nghỉ */
 const CYCLE = 6
@@ -15,18 +14,16 @@ const ARM_DOWN = -0.15
  * mắt chớp và đèn ăng-ten nhấp nháy.
  */
 export default function WavingRobot() {
-  const { colors, white } = useMantineTheme()
-
   const ref = useThreeScene((scene, camera) => {
-    const shell = new THREE.Color(white)
-    const trim = new THREE.Color(colors.gray[3])
-    const visorColor = new THREE.Color(colors.dark[7])
-    const green = new THREE.Color(colors.tbsGreen[7])
-    const glow = new THREE.Color(colors.tbsLime[4])
+    // Vỏ trắng, viền xám, kính tối; xanh và lime lấy từ màu thương hiệu
+    const shell = new THREE.Color(0xffffff)
+    const trim = new THREE.Color(0xd4d4d8)
+    const visorColor = new THREE.Color(0x1f2a24)
+    const green = brandColor("tbs-green-light")
+    const glow = brandColor("tbs-lime-light")
 
     camera.position.set(0, 0.2, 6.9)
     camera.lookAt(0, 0.1, 0)
-    addLights(scene, white)
 
     const plastic = (color: THREE.Color) => new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0.05 })
     const light = (color: THREE.Color) => new THREE.MeshBasicMaterial({ color })
@@ -147,5 +144,5 @@ export default function WavingRobot() {
     }
   })
 
-  return <div ref={ref} style={{ width: "100%", height: "100%", pointerEvents: "none" }} />
+  return <div ref={ref} className="pointer-events-none size-full" />
 }

@@ -1,14 +1,11 @@
-import { IconBell, IconHome, IconLayoutGrid, IconSparkles, type Icon } from "@tabler/icons-react"
+import { Bell, House, LayoutCellsLarge, Sparkles } from "@gravity-ui/icons"
+import type { ComponentType, SVGProps } from "react"
 
-export type NavItem = { to: string; label: string; icon: Icon }
+export type Icon = ComponentType<SVGProps<SVGSVGElement>>
 
-export const NAV_ITEMS: NavItem[] = [
-  { to: "/", label: "Trang chủ", icon: IconHome },
-  { to: "/notifications", label: "Thông báo", icon: IconBell },
-  { to: "/apps", label: "Ứng dụng", icon: IconLayoutGrid },
-  { to: "/utilities", label: "Tiện ích", icon: IconSparkles },
+export const NAV_ITEMS: { to: string; label: string; icon: Icon }[] = [
+  { to: "/", label: "Trang chủ", icon: House },
+  { to: "/notifications", label: "Thông báo", icon: Bell },
+  { to: "/apps", label: "Ứng dụng", icon: LayoutCellsLarge },
+  { to: "/utilities", label: "Tiện ích", icon: Sparkles },
 ]
-
-export function isNavActive(pathname: string, to: string) {
-  return pathname === to || (to !== "/" && pathname.startsWith(`${to}/`))
-}

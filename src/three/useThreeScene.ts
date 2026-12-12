@@ -8,13 +8,25 @@ export type SceneHandle = {
   update: (t: number, pointer: ScenePointer) => void
 }
 
-/** Giải phóng mọi geometry, material và texture (kể cả gradientMap) trong cảnh */
+/** Màu thương hiệu lấy từ biến CSS của theme (styles.css) */
+export function brandColor(name: "tbs-green" | "tbs-green-light" | "tbs-lime" | "tbs-lime-light") {
+  return new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim())
+}
+
+/** Dải màu 3 bậc cho chất liệu hoạt hình (toon) */
+export function toonGradient() {
+  const tex = new THREE.DataTexture(new Uint8Array([90, 170, 255]), 3, 1, THREE.RedFormat)
+  tex.minFilter = tex.magFilter = THREE.NearestFilter
+  tex.needsUpdate = true
+  return tex
+}
+
+/** Giải phóng mọi geometry, material và texture trong cảnh */
 function disposeScene(scene: THREE.Scene) {
   scene.traverse((obj) => {
-    if (!(obj instanceof THREE.Mesh || obj instanceof THREE.Line || obj instanceof THREE.Points)) return
+    if (!(obj instanceof THREE.Mesh || obj instanceof THREE.Line)) return
     obj.geometry.dispose()
-    const materials = Array.isArray(obj.material) ? obj.material : [obj.material]
-    for (const material of materials) {
+    for (const material of [obj.material].flat()) {
       for (const value of Object.values(material)) if (value instanceof THREE.Texture) value.dispose()
       material.dispose()
     }
@@ -22,10 +34,9 @@ function disposeScene(scene: THREE.Scene) {
 }
 
 /**
- * Dựng một canvas three.js trong phần tử được trỏ tới:
- * tự co giãn theo khung, giới hạn DPR, dừng khi khuất màn hình hoặc tab ẩn,
- * đứng yên khi người dùng bật "giảm chuyển động", và giải phóng GPU khi rời trang.
- * `setup` chỉ chạy một lần khi gắn vào trang.
+ * Dựng canvas three.js trong phần tử được trỏ tới: co giãn theo khung, giới hạn DPR,
+ * dừng khi khuất màn hình/tab ẩn, đứng yên khi "giảm chuyển động", giải phóng GPU khi rời trang.
+ * Máy không có WebGL thì bỏ qua cảnh. `setup` chỉ chạy một lần.
  */
 export function useThreeScene(setup: (scene: THREE.Scene, camera: THREE.PerspectiveCamera) => SceneHandle) {
   const ref = useRef<HTMLDivElement>(null)
@@ -34,12 +45,11 @@ export function useThreeScene(setup: (scene: THREE.Scene, camera: THREE.Perspect
     const host = ref.current
     if (!host) return
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let renderer: THREE.WebGLRenderer
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" })
     } catch {
-      return // Máy không hỗ trợ WebGL: bỏ qua cảnh 3D, trang vẫn dùng được
+      return
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -48,9 +58,14 @@ export function useThreeScene(setup: (scene: THREE.Scene, camera: THREE.Perspect
     host.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xffffff, 1.4))
+    const key = new THREE.DirectionalLight(0xffffff, 2.2)
+    key.position.set(3, 5, 6)
+    scene.add(key)
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100)
     const handle = setup(scene, camera)
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const target: ScenePointer = { x: 0, y: 0 }
     const pointer: ScenePointer = { x: 0, y: 0 }
     const onPointer = (e: PointerEvent) => {
@@ -79,11 +94,6 @@ export function useThreeScene(setup: (scene: THREE.Scene, camera: THREE.Perspect
 
     let visible = true
     const timer = new THREE.Timer()
-    const loop = (time: number) => {
-      timer.update(time)
-      if (visible && !document.hidden) render(timer.getElapsed())
-    }
-
     const ro = new ResizeObserver(resize)
     ro.observe(host)
     const io = new IntersectionObserver(([entry]) => {
@@ -94,7 +104,10 @@ export function useThreeScene(setup: (scene: THREE.Scene, camera: THREE.Perspect
 
     if (!reducedMotion) {
       window.addEventListener("pointermove", onPointer, { passive: true })
-      renderer.setAnimationLoop(loop)
+      renderer.setAnimationLoop((time) => {
+        timer.update(time)
+        if (visible && !document.hidden) render(timer.getElapsed())
+      })
     }
 
     return () => {
@@ -107,24 +120,8 @@ export function useThreeScene(setup: (scene: THREE.Scene, camera: THREE.Perspect
       renderer.forceContextLoss()
       renderer.domElement.remove()
     }
-    // Cảnh dựng một lần khi gắn vào trang; setup không đổi trong vòng đời component
+    // Cảnh dựng một lần khi gắn vào trang
   }, [])
 
   return ref
-}
-
-/** Dải màu 3 bậc cho chất liệu hoạt hình (toon) */
-export function toonGradient() {
-  const tex = new THREE.DataTexture(new Uint8Array([90, 170, 255]), 3, 1, THREE.RedFormat)
-  tex.minFilter = tex.magFilter = THREE.NearestFilter
-  tex.needsUpdate = true
-  return tex
-}
-
-/** Đèn cơ bản dùng chung: ánh sáng nền + đèn chính chéo từ trên */
-export function addLights(scene: THREE.Scene, color: THREE.ColorRepresentation) {
-  scene.add(new THREE.HemisphereLight(color, color, 1.4))
-  const key = new THREE.DirectionalLight(color, 2.2)
-  key.position.set(3, 5, 6)
-  scene.add(key)
 }

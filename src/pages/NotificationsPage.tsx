@@ -1,19 +1,18 @@
-import { Container } from "@mantine/core"
-import { IconBell } from "@tabler/icons-react"
+import { Bell } from "@gravity-ui/icons"
 
 import { EmptyCard } from "@/components/EmptyCard"
-import { PageBanner } from "@/components/PageBanner"
+import { PageHeader } from "@/components/PageHeader"
 import { Reveal } from "@/components/Reveal"
 
 export function NotificationsPage() {
   return (
-    <>
-      <PageBanner title="Thông báo" />
-      <Container size="lg" py="xl">
-        <Reveal>
-          <EmptyCard icon={IconBell} message="Chưa có thông báo" />
-        </Reveal>
-      </Container>
-    </>
+    <div className="flex flex-col gap-6">
+      <Reveal>
+        <PageHeader title="Thông báo" icon={Bell} />
+      </Reveal>
+      <Reveal order={1}>
+        <EmptyCard icon={Bell} message="Chưa có thông báo" />
+      </Reveal>
+    </div>
   )
 }

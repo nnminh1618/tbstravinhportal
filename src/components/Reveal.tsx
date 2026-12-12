@@ -1,13 +1,10 @@
-import type { CSSProperties, ReactNode } from "react"
-import { Box } from "@mantine/core"
+import type { ReactNode } from "react"
 
-import classes from "./Reveal.module.css"
-
-/** Bọc một khối để nó hiện dần; `order` càng lớn càng hiện sau */
-export function Reveal({ order = 0, children }: { order?: number; children: ReactNode }) {
+/** Khối hiện dần từ dưới lên; `order` tạo độ trễ nối tiếp. Tắt khi giảm chuyển động. */
+export function Reveal({ order = 0, className = "", children }: { order?: number; className?: string; children: ReactNode }) {
   return (
-    <Box className={classes.root} style={{ "--reveal-delay": `${order * 70}ms` } as CSSProperties}>
+    <div className={`animate-reveal motion-reduce:animate-none ${className}`} style={{ animationDelay: `${order * 70}ms` }}>
       {children}
-    </Box>
+    </div>
   )
 }

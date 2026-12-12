@@ -1,16 +1,13 @@
-import { Link } from "react-router-dom"
-import { Anchor, Box, Card, Container, EmptyState, Grid, Group, Kbd, NavLink, Stack, Text, ThemeIcon, Title, UnstyledButton } from "@mantine/core"
-import { spotlight } from "@mantine/spotlight"
-import { IconBell, IconExternalLink, IconSearch, IconSparkles } from "@tabler/icons-react"
+import { Card, Link, Typography } from "@heroui/react"
+import { ArrowUpRightFromSquare, Bell, Sparkles } from "@gravity-ui/icons"
 import type { ReactNode } from "react"
 
+import { AppIcon } from "@/components/AppIcon"
+import { Empty } from "@/components/EmptyCard"
 import { LiveClock, useNow } from "@/components/LiveClock"
 import { Reveal } from "@/components/Reveal"
 import { APPS } from "@/data/apps"
-import { useSearchShortcut } from "@/layout/useSearchShortcut"
 import { Scene3D, WavingRobot } from "@/three"
-
-import classes from "./HomePage.module.css"
 
 function greeting(hour: number) {
   if (hour < 11) return "Chào buổi sáng"
@@ -23,121 +20,91 @@ const dateFormat = new Intl.DateTimeFormat("vi-VN", { weekday: "long", day: "num
 
 export function HomePage() {
   const now = useNow()
-  const shortcut = useSearchShortcut()
 
   return (
-    <>
-      <Box component="section" className={classes.hero}>
-        <Container size="lg">
-          <Grid gap={0} align="center">
-            <Grid.Col span={{ base: 12, sm: 7 }}>
-              <Reveal>
-                <Stack gap="lg" py={{ base: 32, sm: 56 }} pb={{ base: 0, sm: 56 }}>
-                  <Group gap="xs" fz="sm" className={classes.meta}>
-                    <Text span inherit tt="capitalize">
-                      {dateFormat.format(now)}
-                    </Text>
-                    <Text span inherit aria-hidden>
-                      ·
-                    </Text>
-                    <LiveClock now={now} />
-                  </Group>
-                  <Title order={1} fz={{ base: 32, sm: 44 }} lh={1.1} c="white">
-                    {greeting(now.getHours())}
-                    <Text span inherit c="tbsLime.6">
-                      !
-                    </Text>
-                  </Title>
-                  <UnstyledButton className={classes.search} onClick={spotlight.open}>
-                    <IconSearch size={18} />
-                    <Text span flex={1} fz="sm">
-                      Tìm ứng dụng, trang...
-                    </Text>
-                    <Kbd size="xs" visibleFrom="sm" aria-hidden>
-                      {shortcut}
-                    </Kbd>
-                  </UnstyledButton>
-                </Stack>
-              </Reveal>
-            </Grid.Col>
-            <Grid.Col span={{ base: 12, sm: 5 }}>
-              <Box className={classes.stage}>
-                <Scene3D>
-                  <WavingRobot />
-                </Scene3D>
-              </Box>
-            </Grid.Col>
-          </Grid>
-        </Container>
-      </Box>
+    <div className="flex flex-col gap-6">
+      <Reveal>
+        <section className="relative overflow-hidden rounded-3xl bg-tbs-green text-white">
+          <div className="grid grid-cols-1 items-center md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+            <div className="flex flex-col gap-3 p-6 pb-0 sm:p-10 md:pb-10">
+              <p className="flex items-center gap-2 text-sm text-white/75">
+                <span className="capitalize">{dateFormat.format(now)}</span>
+                <span aria-hidden>·</span>
+                <LiveClock now={now} />
+              </p>
+              <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
+                {greeting(now.getHours())}
+                <span className="text-tbs-lime">!</span>
+              </h1>
+            </div>
+            <div className="h-52 sm:h-72">
+              <Scene3D>
+                <WavingRobot />
+              </Scene3D>
+            </div>
+          </div>
+        </section>
+      </Reveal>
 
-      <Container size="lg" py="xl">
-        <Grid gap="lg">
-          <Grid.Col span={{ base: 12, md: 8 }}>
-            <Reveal order={1}>
-              <Section title="Thông báo mới" icon={<IconBell size={20} stroke={1.75} />} to="/notifications">
-                <EmptyState variant="light" icon={<IconBell size={22} stroke={1.75} />} title="Chưa có thông báo" py={48} />
-              </Section>
-            </Reveal>
-          </Grid.Col>
-          <Grid.Col span={{ base: 12, md: 4 }}>
-            <Stack gap="lg">
-              <Reveal order={2}>
-                <Section title="Ứng dụng nội bộ" to="/apps">
-                  <Stack gap={4}>
-                    {APPS.map(({ id, name, fullName, url, icon: Icon, color }) => (
-                      <NavLink
-                        key={id}
-                        component="a"
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        label={name}
-                        description={fullName}
-                        fw={600}
-                        leftSection={
-                          <ThemeIcon color={color} size={40} radius="md">
-                            <Icon size={22} stroke={1.75} />
-                          </ThemeIcon>
-                        }
-                        rightSection={<IconExternalLink size={16} />}
-                      />
-                    ))}
-                  </Stack>
-                </Section>
-              </Reveal>
-              <Reveal order={3}>
-                <Section title="Tiện ích" to="/utilities">
-                  <EmptyState size="sm" variant="light" icon={<IconSparkles size={20} stroke={1.75} />} title="Sắp ra mắt" py="md" />
-                </Section>
-              </Reveal>
-            </Stack>
-          </Grid.Col>
-        </Grid>
-      </Container>
-    </>
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Reveal order={1} className="lg:col-span-2">
+          <Section title="Thông báo mới" href="/notifications" icon={<Bell className="size-5" aria-hidden />}>
+            <Empty icon={Bell} message="Chưa có thông báo" />
+          </Section>
+        </Reveal>
+
+        <div className="flex flex-col gap-6">
+          <Reveal order={2}>
+            <Section title="Ứng dụng" href="/apps">
+              <ul className="-mx-2 flex flex-col">
+                {APPS.map((app) => (
+                  <li key={app.id}>
+                    <a
+                      href={app.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center gap-3 rounded-xl p-2 outline-none transition-colors hover:bg-default focus-visible:ring-2 focus-visible:ring-focus"
+                    >
+                      <AppIcon app={app} size="sm" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-semibold">{app.name}</span>
+                        <span className="block truncate text-xs text-muted">{app.fullName}</span>
+                      </span>
+                      <ArrowUpRightFromSquare aria-hidden className="size-4 text-muted transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          </Reveal>
+          <Reveal order={3}>
+            <Section title="Tiện ích" href="/utilities" icon={<Sparkles className="size-5" aria-hidden />}>
+              <Typography color="muted" type="body-sm">
+                Sắp ra mắt
+              </Typography>
+            </Section>
+          </Reveal>
+        </div>
+      </div>
+    </div>
   )
 }
 
-function Section({ title, icon, to, children }: { title: string; icon?: ReactNode; to: string; children: ReactNode }) {
+function Section({ title, href, icon, children }: { title: string; href: string; icon?: ReactNode; children: ReactNode }) {
   return (
-    <Card padding="lg">
-      <Group justify="space-between" mb="md">
-        <Group gap="sm">
-          {icon && (
-            <ThemeIcon variant="light" size={36} radius="md">
-              {icon}
-            </ThemeIcon>
-          )}
-          <Title order={2} fz="lg">
+    <Card className="h-full">
+      <Card.Header className="flex-row items-center justify-between gap-3">
+        <span className="flex items-center gap-3">
+          {icon && <span className="grid size-9 place-items-center rounded-xl bg-accent-soft text-accent-soft-foreground">{icon}</span>}
+          <Card.Title render={(props) => <h2 {...props} />} className="text-base font-semibold">
             {title}
-          </Title>
-        </Group>
-        <Anchor component={Link} to={to} size="sm" fw={500}>
+          </Card.Title>
+        </span>
+        <Link href={href} className="text-sm" aria-label={`Tất cả – ${title}`}>
           Tất cả
-        </Anchor>
-      </Group>
-      {children}
+        </Link>
+      </Card.Header>
+      <Card.Content>{children}</Card.Content>
     </Card>
   )
 }

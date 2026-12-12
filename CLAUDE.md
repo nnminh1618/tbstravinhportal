@@ -1,28 +1,28 @@
 # TBS Trà Vinh Portal – quy ước dự án
 
-## UI: Mantine
-- **Mọi giao diện dựng từ Mantine** (`@mantine/core`, `@mantine/hooks`, bản 9). Không cài thêm Tailwind, shadcn hay bộ UI khác; không tự viết lại button, card, badge, empty state... bằng HTML thuần.
-- Ưu tiên component có sẵn (`Container`, `Drawer`, `NavLink`, `Card`, `ThemeIcon`, `EmptyState`, `FloatingIndicator`, `RollingNumber`, `Spotlight`...) và style props (`p`, `c`, `fz`...). CSS riêng chỉ khi cần, viết bằng **CSS module** cạnh component (postcss-preset-mantine: `alpha()`, `$mantine-breakpoint-*`).
-- Icon: `@tabler/icons-react`. Tìm nhanh: `@mantine/spotlight` (Ctrl/⌘ + K).
+## UI: HeroUI v3
+- **Mọi giao diện dựng từ HeroUI** (`@heroui/react` + `@heroui/styles`, bản 3 mới nhất) trên **Tailwind CSS v4** (`@tailwindcss/vite`). Không cài thêm bộ UI khác (Mantine, shadcn...).
+- Dùng component HeroUI có sẵn (`Card`, `Button`, `Link`, `Typography`, `EmptyState`, `Chip`, `Tooltip`...) với API compound (`Card.Header`, `Card.Title`...). Phần còn lại dùng class Tailwind; CSS riêng chỉ đặt trong `src/styles.css`.
+- Điều hướng: `RouterProvider` của HeroUI nối với react-router (`App.tsx`) để `Link` có `href` chuyển trang không tải lại. Link cần trông như nút: `Link` + `buttonVariants()` (từ `@heroui/styles`); tiêu đề cần thẻ khác kiểu chữ: thẻ HTML + `typographyVariants()`.
+- Icon: `@gravity-ui/icons` (bộ icon HeroUI dùng).
+- Tra API HeroUI từ tài liệu bản đang cài (https://heroui.com/react/llms.txt hoặc `node_modules/@heroui`), không đoán theo HeroUI v2.
 - Code gọn: không để file, component, dependency thừa. Sau thay đổi lớn, review bằng EGM (`egm:egm-synthesizer`).
 
 ## Brand TBS
-- Màu chỉ lấy từ theme (`src/theme/theme.ts`): `tbsGreen` (bậc 9 = #013D27, màu chính) và `tbsLime` (bậc 6 = #8CC111, bậc 8 = #4B960D). Không hard-code mã màu trong component; khi cần đúng màu logo thì ghi bậc (`tbsGreen.9`, `tbsLime.6`).
-- Nền, viền, chữ dùng xám trung tính của Mantine; xanh TBS là màu nhấn (nền thương hiệu, nút chính, mục đang chọn, ô icon).
-- Logo: header dùng **logo đầy đủ** (`logo-tbs.webp`) + hai dòng "TBS TRÀ VINH" / "CỔNG THÔNG TIN NỘI BỘ" (`BrandLockup`). Biểu tượng không chữ chỉ dùng cho favicon/icon web (`favicon.png`, `icon-*.png`).
+- Màu khai báo một chỗ trong `src/styles.css` (`@theme static`): `tbs-green` (#013D27, màu chữ logo), `tbs-green-light`, `tbs-lime` (#8CC111, lá logo), `tbs-lime-light`. Dùng qua class Tailwind (`bg-tbs-green`, `text-tbs-lime`); không hard-code mã màu trong component.
+- Theme HeroUI: `--accent` = xanh TBS. Nền, viền, chữ dùng token trung tính của HeroUI (`bg-background`, `bg-surface`, `text-muted`, `border-separator`); xanh TBS là màu nhấn.
+- Logo: **logo đầy đủ** (`logo-tbs.webp`) + hai dòng "TBS TRÀ VINH" / "CỔNG THÔNG TIN NỘI BỘ" (`BrandLockup`). Biểu tượng không chữ chỉ cho favicon/icon web.
 - Font: Inter (`@fontsource-variable/inter`). Nội dung giao diện bằng tiếng Việt.
 
-## Nội dung
-- Đây là **cổng thông tin nội bộ**, không phải cổng app: trang chủ ưu tiên thông tin (thông báo), ứng dụng chỉ là mục liên kết bên cạnh. Không đặt nút kiểu "Mở ứng dụng" ở hero.
-- Bố cục website cổng thông tin (không phải khung dashboard/app shell): header trắng có menu ngang, hero nền xanh TBS ở trang chủ (lời chào, ngày giờ, ô tìm kiếm, robot 3D), trang con có dải tiêu đề `PageBanner`, nội dung trong `Container`, chân trang `SiteFooter`. Không breadcrumb, không sidebar, không thanh điều hướng dưới.
-- Chuyển động có mục đích, tôn trọng `prefers-reduced-motion`: khối hiện dần (`Reveal`), gạch chân lime trượt theo mục menu, thẻ app nhấc lên khi rê chuột, đồng hồ số lăn. Không rải hiệu ứng trang trí (lưới chấm, bóng màu, bóng loáng).
+## Bố cục
+- **Máy tính (≥ md): sidebar** cố định bên trái (`Sidebar`). **Điện thoại: header logo + bottom bar** (`BottomNav`, viên nền trượt theo mục chọn). Tôn trọng safe-area.
+- Cổng thông tin nội bộ: trang chủ có hero xanh TBS (ngày giờ, lời chào, robot 3D), thông báo là khối chính, ứng dụng là danh sách bên cạnh. Không đặt nút kiểu "Mở ứng dụng" ở hero.
+- Trang con: `PageHeader` (ô icon + tiêu đề), không breadcrumb.
+- Chuyển động có mục đích, tôn trọng `prefers-reduced-motion` (`motion-reduce:`): khối hiện dần (`Reveal`), thẻ app nhấc lên khi rê chuột, viên chọn trượt ở bottom bar. Không rải hiệu ứng trang trí (lưới chấm, bóng màu, bóng loáng).
 - Bỏ câu mô tả thừa hoặc hiển nhiên (vd "mở trong tab mới", "2 ứng dụng", câu chào mừng, phụ đề lặp lại tiêu đề).
 
 ## 3D
-- `three.js` trong `src/three/` (lazy-load, tôn trọng `prefers-reduced-motion`, dừng khi khuất màn hình, giải phóng GPU khi rời trang). Màu lấy từ theme Mantine. Hiện có ở Trang chủ (`WavingRobot` – robot vẫy tay chào) và trang 404 (`SadCat` – mèo cam tiếc nuối).
-
-## Mobile-first
-- `SiteLayout` (`src/layout/`): `SiteHeader` dính trên cùng – menu ngang từ md, dưới md là nút tìm + `Burger` mở `Drawer`; tôn trọng safe-area.
+- `three.js` trong `src/three/` (lazy-load qua `Scene3D`, bỏ qua khi không có WebGL, tôn trọng `prefers-reduced-motion`, dừng khi khuất màn hình, giải phóng GPU khi rời trang). Màu thương hiệu đọc từ biến CSS (`brandColor`). Trang chủ: `WavingRobot` (robot vẫy tay chào); 404: `SadCat` (mèo cam tiếc nuối).
 
 ## Ứng dụng
 - Danh sách app ở `src/data/apps.ts`. Bấm vào app luôn mở **link gốc** trong tab mới (không nhúng iframe).

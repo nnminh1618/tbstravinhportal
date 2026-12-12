@@ -1,6 +1,7 @@
-import { Route, Routes } from "react-router-dom"
+import { Route, Routes, useHref, useNavigate } from "react-router-dom"
+import { RouterProvider } from "@heroui/react"
 
-import { SiteLayout } from "@/layout/SiteLayout"
+import { AppLayout } from "@/layout/AppLayout"
 import { AppsPage } from "@/pages/AppsPage"
 import { HomePage } from "@/pages/HomePage"
 import { NotFoundPage } from "@/pages/NotFoundPage"
@@ -8,15 +9,20 @@ import { NotificationsPage } from "@/pages/NotificationsPage"
 import { UtilitiesPage } from "@/pages/UtilitiesPage"
 
 export function App() {
+  const navigate = useNavigate()
+
+  // Link/Button có href của HeroUI điều hướng qua router, không tải lại trang
   return (
-    <Routes>
-      <Route element={<SiteLayout />}>
-        <Route index element={<HomePage />} />
-        <Route path="apps" element={<AppsPage />} />
-        <Route path="notifications" element={<NotificationsPage />} />
-        <Route path="utilities" element={<UtilitiesPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
+    <RouterProvider navigate={navigate} useHref={useHref}>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="notifications" element={<NotificationsPage />} />
+          <Route path="apps" element={<AppsPage />} />
+          <Route path="utilities" element={<UtilitiesPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </RouterProvider>
   )
 }

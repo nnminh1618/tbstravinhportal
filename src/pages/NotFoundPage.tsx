@@ -1,33 +1,26 @@
-import { Link } from "react-router-dom"
-import { Box, Button, Card, Container, Stack, Text, Title } from "@mantine/core"
-import { IconHome } from "@tabler/icons-react"
+import { Card, Link } from "@heroui/react"
+import { buttonVariants, typographyVariants } from "@heroui/styles"
+import { House } from "@gravity-ui/icons"
 
 import { Reveal } from "@/components/Reveal"
-import { Scene3D, SadCat } from "@/three"
+import { SadCat, Scene3D } from "@/three"
 
 export function NotFoundPage() {
   return (
-    <Container size="lg" py="xl">
-      <Reveal>
-        <Card padding="xl">
-          <Stack align="center" gap={4} ta="center">
-            <Box w="100%" maw={420} h={{ base: 260, sm: 300 }}>
-              <Scene3D>
-                <SadCat />
-              </Scene3D>
-            </Box>
-            <Text fz={56} fw={800} c="tbsGreen.9" lh={1}>
-              404
-            </Text>
-            <Title order={1} fz="xl">
-              Không tìm thấy trang
-            </Title>
-            <Button component={Link} to="/" size="md" mt="md" leftSection={<IconHome size={18} />}>
-              Về trang chủ
-            </Button>
-          </Stack>
-        </Card>
-      </Reveal>
-    </Container>
+    <Reveal>
+      <Card className="items-center py-8 text-center">
+        <div className="h-64 w-full max-w-md sm:h-80">
+          <Scene3D>
+            <SadCat />
+          </Scene3D>
+        </div>
+        <p className="text-6xl font-extrabold text-tbs-green">404</p>
+        <h1 className={typographyVariants({ type: "h4" }).base()}>Không tìm thấy trang</h1>
+        <Link href="/" className={`${buttonVariants()} mt-4 gap-2 no-underline`}>
+          <House aria-hidden />
+          Về trang chủ
+        </Link>
+      </Card>
+    </Reveal>
   )
 }

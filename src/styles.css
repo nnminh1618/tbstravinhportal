@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* Màu thương hiệu TBS – nguồn duy nhất cho cả giao diện lẫn cảnh 3D (static: luôn xuất biến để three.js đọc) */
+@theme static {
+  --color-tbs-green: #013d27; /* chữ "TBS" trong logo */
+  --color-tbs-green-light: #117447;
+  --color-tbs-lime: #8cc111; /* lá trong logo */
+  --color-tbs-lime-light: #a1d636;
+}
+
+@theme {
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+
+  --animate-reveal: reveal 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+
+/* Theme HeroUI: xanh TBS làm màu nhấn, bo góc mềm */
+@layer theme {
+  :root {
+    --accent: var(--color-tbs-green);
+    --accent-foreground: var(--white);
+    --focus: var(--color-tbs-green-light);
+    --link: var(--color-tbs-green);
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

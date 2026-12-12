@@ -1,19 +1,18 @@
-import { Container } from "@mantine/core"
-import { IconSparkles } from "@tabler/icons-react"
+import { Sparkles } from "@gravity-ui/icons"
 
 import { EmptyCard } from "@/components/EmptyCard"
-import { PageBanner } from "@/components/PageBanner"
+import { PageHeader } from "@/components/PageHeader"
 import { Reveal } from "@/components/Reveal"
 
 export function UtilitiesPage() {
   return (
-    <>
-      <PageBanner title="Tiện ích" />
-      <Container size="lg" py="xl">
-        <Reveal>
-          <EmptyCard icon={IconSparkles} message="Tiện ích sắp ra mắt" />
-        </Reveal>
-      </Container>
-    </>
+    <div className="flex flex-col gap-6">
+      <Reveal>
+        <PageHeader title="Tiện ích" icon={Sparkles} />
+      </Reveal>
+      <Reveal order={1}>
+        <EmptyCard icon={Sparkles} message="Tiện ích sắp ra mắt" />
+      </Reveal>
+    </div>
   )
 }
