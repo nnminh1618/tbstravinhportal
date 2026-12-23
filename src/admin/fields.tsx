@@ -17,7 +17,7 @@ import {
 } from "@heroui/react"
 import { useState, type ComponentProps, type ReactNode } from "react"
 
-import { AUDIENCES, type Access } from "@shared/model"
+import { AUDIENCES, type Access, type Category } from "@shared/model"
 
 import { errorMessage } from "@/lib/api"
 import { imageLink } from "@/lib/links"
@@ -123,8 +123,7 @@ export function ImageLinkInput({
 
 const NO_CATEGORY = 0
 
-export function CategoryInput({ value, onChange }: { value: number | null; onChange: (value: number | null) => void }) {
-  const { categories } = useAdmin().data
+export function CategoryInput({ categories, value, onChange }: { categories: Category[]; value: number | null; onChange: (value: number | null) => void }) {
   return (
     <SelectInput
       label="Danh mục"
@@ -135,10 +134,10 @@ export function CategoryInput({ value, onChange }: { value: number | null; onCha
   )
 }
 
-export function useCategoryLabel() {
-  const { categories } = useAdmin().data
-  return ({ categoryId }: { categoryId: number | null }) => categories.find(({ id }) => id === categoryId)?.name ?? "Khác"
-}
+export const categoryLabel =
+  (categories: Category[]) =>
+  ({ categoryId }: { categoryId: number | null }) =>
+    categories.find(({ id }) => id === categoryId)?.name ?? "Khác"
 
 /** Ai được xem app, bài viết hoặc tài liệu */
 export function AccessInput({ value, onChange }: { value: Access; onChange: (value: Access) => void }) {

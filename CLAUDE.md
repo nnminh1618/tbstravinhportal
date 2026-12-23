@@ -29,6 +29,7 @@
 
 ## Nội dung
 - App, tài liệu, danh mục, tin tức, thông báo do trang quản trị nhập, lưu trong Postgres; không khai báo trong code.
+- **Danh mục không dùng chung**: app (`categories`) và tài liệu (`document_categories`) có danh sách riêng, quản lý ngay trong tab của từng loại; tin tức, thông báo không có danh mục.
 - **Chỉ lưu link, không nhận file tải lên**: logo và ảnh = jsDelivr từ GitHub (link GitHub tự đổi), video = YouTube/Drive (nhúng) hoặc link khác, tài liệu = link Google. Xử lý link ở `src/lib/links.ts`.
 - Danh sách bài không kèm nội dung; nội dung, ảnh, video tải khi mở bài (`GET /api/posts/:id`) để đỡ băng thông database.
 - Icon chọn được: `ICON_KEYS` (`shared/model.ts`) + hình ở `src/data/appIcons.ts`. Bấm vào app luôn mở **link gốc** trong tab mới (không nhúng iframe).

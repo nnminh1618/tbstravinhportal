@@ -10,7 +10,6 @@ import { api, ApiError, errorMessage } from "@/lib/api"
 
 import { AdminContext, type Admin } from "./admin"
 import { AppsSection } from "./AppsSection"
-import { CategoriesSection } from "./CategoriesSection"
 import { DocumentsSection } from "./DocumentsSection"
 import { FormModal, TextInput } from "./fields"
 import { PeopleSection } from "./PeopleSection"
@@ -20,7 +19,6 @@ const SECTIONS = [
   { id: "apps", label: "Apps", Section: AppsSection },
   { id: "documents", label: "Tài liệu", Section: DocumentsSection },
   { id: "posts", label: "Tin tức & thông báo", Section: PostsSection },
-  { id: "categories", label: "Danh mục", Section: CategoriesSection },
   { id: "people", label: "Người dùng & nhóm", Section: PeopleSection },
 ]
 

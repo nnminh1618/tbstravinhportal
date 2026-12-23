@@ -17,9 +17,9 @@ export function DocumentsPage() {
       <Card className="motion-safe:animate-rise">
         <Card.Content>
           <PortalContent>
-            {({ documents, categories }) =>
+            {({ documents, documentCategories }) =>
               documents.length ? (
-                <ByCategory items={documents} categories={categories}>
+                <ByCategory items={documents} categories={documentCategories}>
                   {(items) => <DocumentList documents={items} />}
                 </ByCategory>
               ) : (

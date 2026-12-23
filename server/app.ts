@@ -82,8 +82,9 @@ export function createApp(db: Db | null, adminSeed: AdminSeed) {
     const { db } = c.var
     const user = await currentUser(c, db, "portal")
     const viewer = viewerParams(user)
-    const [categories, apps, posts, documents] = await Promise.all([
+    const [categories, documentCategories, apps, posts, documents] = await Promise.all([
       db.query(`SELECT id, name FROM categories ORDER BY name`),
+      db.query(`SELECT id, name FROM document_categories ORDER BY name`),
       db.query(`SELECT ${APP_FIELDS} FROM apps WHERE ${VISIBLE} ${APP_ORDER}`, viewer),
       db.query(`SELECT ${POST_FIELDS} FROM posts WHERE published AND ${VISIBLE} ${POST_ORDER} LIMIT 200`, viewer),
       db.query(`${DOCUMENTS} FROM documents WHERE ${VISIBLE} ORDER BY name, id`, viewer),
@@ -91,6 +92,7 @@ export function createApp(db: Db | null, adminSeed: AdminSeed) {
     return c.json({
       user: user && { username: user.username, displayName: user.display_name },
       categories,
+      documentCategories,
       apps,
       posts,
       documents,
@@ -128,8 +130,9 @@ export function createApp(db: Db | null, adminSeed: AdminSeed) {
 
   app.get("/admin/data", async (c) => {
     const { db, admin } = c.var
-    const [categories, groups, apps, posts, documents, users] = await Promise.all([
+    const [categories, documentCategories, groups, apps, posts, documents, users] = await Promise.all([
       db.query(`SELECT id, name FROM categories ORDER BY name`),
+      db.query(`SELECT id, name FROM document_categories ORDER BY name`),
       db.query(`SELECT id, name FROM groups ORDER BY name`),
       db.query(`SELECT ${APP_FIELDS}, ${ACCESS_FIELDS}, sort_order AS "sortOrder" FROM apps ${APP_ORDER}`),
       db.query(`SELECT ${POST_FIELDS}, ${POST_BODY}, ${ACCESS_FIELDS}, published FROM posts ${POST_ORDER}`),
@@ -139,6 +142,7 @@ export function createApp(db: Db | null, adminSeed: AdminSeed) {
     return c.json({
       username: admin.username,
       categories,
+      documentCategories,
       groups,
       apps,
       posts,
@@ -156,8 +160,8 @@ export function createApp(db: Db | null, adminSeed: AdminSeed) {
     return c.json({ ok: true })
   })
 
-  // Danh mục và nhóm chỉ có tên
-  for (const [path, table] of [["categories", "categories"], ["groups", "groups"]] as const) {
+  // Danh mục app, danh mục tài liệu và nhóm chỉ có tên
+  for (const [path, table] of [["categories", "categories"], ["document-categories", "document_categories"], ["groups", "groups"]] as const) {
     app.post(`/admin/${path}`, async (c) => {
       const name = text((await readBody(c)).name, "tên", 60)
       const [row] = await c.var.db.query(`INSERT INTO ${table} (name) VALUES ($1) RETURNING id`, [name])
@@ -169,11 +173,6 @@ export function createApp(db: Db | null, adminSeed: AdminSeed) {
       return c.json({ ok: true })
     })
   }
-
-  app.delete("/admin/categories/:id", async (c) => {
-    found(await c.var.db.query(`DELETE FROM categories WHERE id = $1 RETURNING id`, [readId(c)]))
-    return c.json({ ok: true })
-  })
 
   app.delete("/admin/groups/:id", async (c) => {
     const id = readId(c)
@@ -257,8 +256,8 @@ export function createApp(db: Db | null, adminSeed: AdminSeed) {
     return c.json({ ok: true })
   })
 
-  for (const table of ["apps", "posts", "documents"] as const) {
-    app.delete(`/admin/${table}/:id`, async (c) => {
+  for (const [path, table] of [["apps", "apps"], ["posts", "posts"], ["documents", "documents"], ["categories", "categories"], ["document-categories", "document_categories"]] as const) {
+    app.delete(`/admin/${path}/:id`, async (c) => {
       found(await c.var.db.query(`DELETE FROM ${table} WHERE id = $1 RETURNING id`, [readId(c)]))
       return c.json({ ok: true })
     })

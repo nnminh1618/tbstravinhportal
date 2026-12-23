@@ -7,7 +7,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s"
  * Mỗi phần tử là một phiên bản cấu trúc dữ liệu, chạy đúng một lần theo thứ tự.
  * Muốn đổi cấu trúc: THÊM phần tử mới ở cuối, không sửa phần tử đã phát hành.
  */
-const MIGRATIONS: string[][] = [
+export const MIGRATIONS: string[][] = [
   [
     `CREATE TABLE groups (id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name text NOT NULL UNIQUE)`,
     `CREATE TABLE users (
@@ -75,6 +75,14 @@ const MIGRATIONS: string[][] = [
        ('HTQL MMTB', 'Hệ thống quản lý máy móc thiết bị', '${SCRIPT_URL}/AKfycbw9SeNTsTR02cwtJMW8pxsPaHBJ7p5oFyOaQVdRmjb39xVVv0LQjPN86fcr2iaL9-tm/exec', 'wrench', 'sky', 1),
        ('ANDON', 'Quản lý hiện trường', '${SCRIPT_URL}/AKfycbyCglQ3mQ-SmkLHbfq32w92--VCpsQ0XMr_sf0jlZsQ3700GORZGCPeltRFSU68y2g0/exec', 'traffic-light', 'orange', 2)
      ) AS a (name, description, url, icon, color, sort_order), categories c WHERE c.name = 'Sản xuất'`,
+  ],
+  // Tài liệu có danh mục riêng, bảng categories chỉ còn của app; tài liệu đã phân loại giữ nguyên tên danh mục
+  [
+    `CREATE TABLE document_categories (id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name text NOT NULL UNIQUE)`,
+    `INSERT INTO document_categories (name) SELECT name FROM categories WHERE id IN (SELECT category_id FROM documents) ORDER BY id`,
+    `ALTER TABLE documents DROP CONSTRAINT documents_category_id_fkey`,
+    `UPDATE documents d SET category_id = n.id FROM categories o JOIN document_categories n ON n.name = o.name WHERE o.id = d.category_id`,
+    `ALTER TABLE documents ADD FOREIGN KEY (category_id) REFERENCES document_categories ON DELETE SET NULL`,
   ],
 ]
 

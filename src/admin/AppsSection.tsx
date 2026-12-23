@@ -6,45 +6,47 @@ import { LEVELS, type AdminApp, type Level } from "@shared/model"
 import { AppTile } from "@/components/AppTile"
 
 import { useAdmin } from "./admin"
-import { Collection, saveTo } from "./Collection"
-import { AccessInput, CategoryInput, FormModal, SelectInput, TextInput, useAccessLabel, useCategoryLabel } from "./fields"
+import { Collection, NameCollection, saveTo } from "./Collection"
+import { AccessInput, CategoryInput, FormModal, SelectInput, TextInput, useAccessLabel, categoryLabel } from "./fields"
 import { LogoInput } from "./LogoInput"
 
 export function AppsSection() {
-  const { apps } = useAdmin().data
+  const { apps, categories } = useAdmin().data
   const accessLabel = useAccessLabel()
-  const categoryLabel = useCategoryLabel()
   return (
-    <Collection
-      title="Apps"
-      addLabel="Thêm app"
-      path="/apps"
-      items={apps}
-      nameOf={({ name }) => name}
-      columns={[
-        {
-          label: "App",
-          cell: (app) => (
-            <span className="flex min-w-48 items-center gap-3">
-              <AppTile icon={app.icon} color={app.color} logoUrl={app.logoUrl} className="size-10" />
-              <span className="flex flex-col">
-                <span className="font-medium">{app.name}</span>
-                <span className="text-xs text-muted">{app.description}</span>
+    <div className="flex flex-col gap-10">
+      <Collection
+        title="Apps"
+        addLabel="Thêm app"
+        path="/apps"
+        items={apps}
+        nameOf={({ name }) => name}
+        columns={[
+          {
+            label: "App",
+            cell: (app) => (
+              <span className="flex min-w-48 items-center gap-3">
+                <AppTile icon={app.icon} color={app.color} logoUrl={app.logoUrl} className="size-10" />
+                <span className="flex flex-col">
+                  <span className="font-medium">{app.name}</span>
+                  <span className="text-xs text-muted">{app.description}</span>
+                </span>
               </span>
-            </span>
-          ),
-        },
-        { label: "Cấp", cell: (app) => <Chip size="sm">{LEVELS.find(({ id }) => id === app.level)!.label}</Chip> },
-        { label: "Danh mục", cell: categoryLabel },
-        { label: "Ai được xem", cell: accessLabel },
-      ]}
-      form={(app, onClose) => <AppForm app={app} onClose={onClose} />}
-    />
+            ),
+          },
+          { label: "Cấp", cell: (app) => <Chip size="sm">{LEVELS.find(({ id }) => id === app.level)!.label}</Chip> },
+          { label: "Danh mục", cell: categoryLabel(categories) },
+          { label: "Ai được xem", cell: accessLabel },
+        ]}
+        form={(app, onClose) => <AppForm app={app} onClose={onClose} />}
+      />
+      <NameCollection title="Danh mục app" noun="danh mục" path="/categories" items={categories} />
+    </div>
   )
 }
 
 function AppForm({ app, onClose }: { app: AdminApp | null; onClose: () => void }) {
-  const { apps } = useAdmin().data
+  const { apps, categories } = useAdmin().data
   const [draft, setDraft] = useState(() => ({
     name: app?.name ?? "",
     description: app?.description ?? "",
@@ -68,7 +70,7 @@ function AppForm({ app, onClose }: { app: AdminApp | null; onClose: () => void }
       <TextInput label="Mô tả ngắn" value={draft.description} onChange={(description) => set({ description })} maxLength={200} />
       <div className="grid gap-4 sm:grid-cols-2">
         <SelectInput label="Cấp" options={LEVELS} value={draft.level} onChange={(level) => set({ level })} isRequired />
-        <CategoryInput value={draft.categoryId} onChange={(categoryId) => set({ categoryId })} />
+        <CategoryInput categories={categories} value={draft.categoryId} onChange={(categoryId) => set({ categoryId })} />
       </div>
       <TextInput
         label="Thứ tự hiển thị"

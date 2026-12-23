@@ -4,6 +4,7 @@ import type { AdminData, AppInput, PortalData } from "../shared/model.js"
 import { createApp } from "./app.js"
 import type { Db } from "./db.js"
 import { pglite } from "./dev.js"
+import { MIGRATIONS, prepareDatabase } from "./schema.js"
 
 const HOST = "http://localhost"
 const ADMIN = { username: "Boss", password: "boss-password" }
@@ -175,6 +176,35 @@ describe("kiểm tra dữ liệu nhập", () => {
   ])("từ chối %s", async (_, over) => {
     const admin = await adminBrowser()
     expect((await admin("POST", "/admin/apps", appBody(over))).status).toBe(400)
+  })
+
+  it("danh mục app và danh mục tài liệu tách riêng", async () => {
+    const admin = await adminBrowser()
+    const forApp = await create(admin, "/admin/categories", { name: "Chỉ app" })
+    const forDocument = await create(admin, "/admin/document-categories", { name: "Chỉ tài liệu" })
+    const id = await create(admin, "/admin/documents", { name: "D", url: "https://docs.google.com/document/d/1", categoryId: forDocument, audience: "everyone", groupIds: [] })
+    const data = await portal(browser())
+    expect(data.categories.map((c) => c.name)).toContain("Chỉ app")
+    expect(data.categories.map((c) => c.name)).not.toContain("Chỉ tài liệu")
+    expect(data.documentCategories.map((c) => c.name)).toEqual(["Chỉ tài liệu"])
+    expect((await admin("DELETE", `/admin/categories/${forApp}`)).status).toBe(200)
+    expect((await admin("DELETE", `/admin/document-categories/${forDocument}`)).status).toBe(200)
+    expect((await portal(browser())).documents.find((d) => d.id === id)).toMatchObject({ categoryId: null })
+  })
+
+  it("nâng cấp database đang chạy: tài liệu giữ danh mục, app không đổi", async () => {
+    const old = pglite()
+    for (const statement of MIGRATIONS[0]!) await old.query(statement)
+    await old.query(`CREATE TABLE schema_version (version int NOT NULL)`)
+    await old.query(`INSERT INTO schema_version VALUES (1)`)
+    await old.query(`INSERT INTO documents (name, url, category_id) VALUES ('A', 'x', 3), ('B', 'x', 2), ('C', 'x', NULL)`)
+    await prepareDatabase(old, {})
+    expect(await old.query(`SELECT d.name, c.name AS category FROM documents d LEFT JOIN document_categories c ON c.id = d.category_id ORDER BY d.name`)).toEqual([
+      { name: "A", category: "Nhân sự" },
+      { name: "B", category: "Hành chính" },
+      { name: "C", category: null },
+    ])
+    expect(await old.query(`SELECT DISTINCT c.name FROM apps a JOIN categories c ON c.id = a.category_id`)).toEqual([{ name: "Sản xuất" }])
   })
 
   it("lưu link logo, ảnh, video; danh sách bài không kèm nội dung; xóa danh mục không xóa app", async () => {

@@ -65,7 +65,7 @@ export type PortalDocument = { id: number; name: string; url: string; categoryId
 
 export type PortalUser = { username: string; displayName: string }
 
-export type PortalData = { user: PortalUser | null; categories: Category[]; apps: PortalApp[]; posts: Post[]; documents: PortalDocument[] }
+export type PortalData = { user: PortalUser | null; categories: Category[]; documentCategories: Category[]; apps: PortalApp[]; posts: Post[]; documents: PortalDocument[] }
 
 export type AdminApp = PortalApp & Access & { sortOrder: number }
 export type AdminPost = Omit<PostDetail, "publishedAt"> & Access & { published: boolean; publishedAt: string | null }
@@ -74,7 +74,9 @@ export type AdminUser = PortalUser & { id: number; groupIds: number[]; disabled:
 
 export type AdminData = {
   username: string
+  /** Danh mục của app; tài liệu có danh sách riêng */
   categories: Category[]
+  documentCategories: Category[]
   groups: Group[]
   apps: AdminApp[]
   posts: AdminPost[]
