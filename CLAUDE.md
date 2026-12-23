@@ -18,7 +18,8 @@
 ## Bố cục
 - `AppShell`: **máy tính (≥ lg) sidebar** `Surface` secondary (logo + `MainNav` dọc); **điện thoại: header logo dính, mờ + bottom bar nổi dạng kính** (`MainNav` ngang). `MainNav` = HeroUI `Tabs` kiểu mặc định (primary), `Tabs.Indicator` trượt theo trang, không panel. Tôn trọng safe-area.
 - Trang chủ = **hero** (`Hero`, nền công nghệ xanh đậm): hàng nhỏ ngày + giờ, **lời chào theo buổi chữ trắng, dấu "!" màu lime**, dưới là câu chúc nhỏ (5 câu mỗi buổi trong `src/data/greetings.ts`, đổi theo ngày), robot 3D bên phải + thẻ **Apps** (`AppGrid`) và **Thông báo**, mỗi thẻ có link "Xem tất cả".
-- Apps hiển thị dạng **lưới icon như màn hình điện thoại** (`AppGrid`): ô bo tròn gradient kiểu icon iOS, mỗi app một màu riêng hợp với app (không dùng màu brand, khai báo `tile` trong `apps.ts`), tên bên dưới, không icon mũi tên.
+- Apps hiển thị dạng **lưới icon như màn hình điện thoại** (`AppGrid`): ô bo tròn gradient kiểu icon iOS, mỗi app một màu riêng hợp với app (không dùng màu brand), hoặc ảnh logo theo link (`AppTile`; ảnh hỏng thì về icon), tên bên dưới, không icon mũi tên.
+- Mỗi app có **Cấp**: Nhà máy, Chuỗi, Ngành (`LEVELS` trong `shared/model.ts`). Phần Apps ở trang chủ và trang Apps có tab Tất cả + 3 cấp, luôn hiện đủ kể cả khi trống; trang Apps chia tiếp theo danh mục.
 - Trang con: `PageTitle` (h1) rồi nội dung, không breadcrumb, không bọc thẻ thừa.
 - Chuyển động có mục đích: chỉ báo tab, cảnh 3D, khối trồi lên khi vào trang, ô app nhún khi bấm. Tất cả qua `motion-safe:` / tôn trọng `prefers-reduced-motion`.
 - Bỏ câu mô tả thừa hoặc hiển nhiên (vd "mở trong tab mới", "2 ứng dụng", câu chào mừng dài (lời chào theo buổi ở hero thì giữ), phụ đề lặp lại tiêu đề).
@@ -26,11 +27,24 @@
 ## 3D
 - `three.js` trong `src/three/` (lazy-load qua `Scene3D`, bỏ qua khi không có WebGL, khi `prefers-reduced-motion` thì không tự chuyển động nhưng vẫn quay theo con trỏ, dừng khi khuất màn hình, giải phóng GPU khi rời trang). Màu thương hiệu đọc từ biến CSS (`brandColor`). Hero trang chủ: `WavingRobot` (robot vẫy tay, thân và đầu quay theo con trỏ); 404: `SadCat` (mèo cam tiếc nuối).
 
-## Apps
-- Danh sách app ở `src/data/apps.ts`. Bấm vào app luôn mở **link gốc** trong tab mới (không nhúng iframe).
+## Nội dung
+- App, tài liệu, danh mục, tin tức, thông báo do trang quản trị nhập, lưu trong Postgres; không khai báo trong code.
+- **Chỉ lưu link, không nhận file tải lên**: logo và ảnh = jsDelivr từ GitHub (link GitHub tự đổi), video = YouTube/Drive (nhúng) hoặc link khác, tài liệu = link Google. Xử lý link ở `src/lib/links.ts`.
+- Danh sách bài không kèm nội dung; nội dung, ảnh, video tải khi mở bài (`GET /api/posts/:id`) để đỡ băng thông database.
+- Icon chọn được: `ICON_KEYS` (`shared/model.ts`) + hình ở `src/data/appIcons.ts`. Bấm vào app luôn mở **link gốc** trong tab mới (không nhúng iframe).
+
+## Đăng nhập, phân quyền, quản trị
+- **Trang quản trị `/admin` tách hẳn** (`admin.html` + `src/admin/`, bundle và phiên đăng nhập riêng). Cổng thông tin **không được có nút, link hay nhắc tới** trang này.
+- API là một Vercel Function (`api/index.ts` → `server/app.ts`, Hono). `api/`, `server/`, `shared/` import tương đối có đuôi `.js`, không dùng alias `@/`, không import từ `src/`.
+- Quyền xem chỉ quyết định ở máy chủ bằng một điều kiện SQL `VISIBLE` (`server/app.ts`). Nội dung có `audience` (`everyone` mặc định, `members`, `groups`) + `group_ids`. Loại nội dung mới thêm hai cột này và dùng lại `VISIBLE`.
+- Đổi cấu trúc bảng: thêm phần tử mới vào cuối `MIGRATIONS` (`server/schema.ts`), không sửa phần tử đã phát hành.
+- Route quản trị phải khai báo sau `app.use("/admin/*")`; test tự quét mọi route để chắc chắn đều bị chặn khi chưa đăng nhập.
+- Không ghi mật khẩu vào repo. Tài khoản quản trị đầu tiên lấy từ `ADMIN_USERNAME`, `ADMIN_PASSWORD`; sau đó đổi trong trang quản trị.
 
 ## Build & deploy
+- `npm test`: test API (PGlite, không cần database). `npm run dev` chạy cả API, dữ liệu dev ở `.data/`.
+- Biến môi trường trên Vercel: `DATABASE_URL` (Postgres, dùng địa chỉ pooled), `ADMIN_USERNAME`, `ADMIN_PASSWORD`. Thiếu `DATABASE_URL` thì cổng thông tin không có dữ liệu: **không deploy khi chưa có**.
 - `npm run dev`, `npm run build` (kết quả ở `dist/`).
 - Nhánh chính: `main`.
 - Deploy: Vercel CLI – `vercel --prod` (lần đầu `vercel login` rồi `vercel` để liên kết project). Domain: https://portal.tbstravinh.io.vn (Cloudflare CNAME `portal` → Vercel, chế độ DNS only).
-- `BrowserRouter` (URL sạch: `/apps`, `/notifications`, `/utilities`); `vercel.json` rewrite mọi đường dẫn về `index.html`. Hosting khác cũng phải cấu hình rewrite tương tự.
+- `BrowserRouter` (URL sạch: `/apps`, `/notifications`, `/documents`, `/utilities`); `vercel.json` rewrite `/api/*` → function, `/admin` → `admin.html`, còn lại → `index.html`. Hosting khác cũng phải cấu hình rewrite tương tự.

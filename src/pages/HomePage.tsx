@@ -1,9 +1,12 @@
 import { Card, Link } from "@heroui/react"
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 
-import { AppGrid } from "@/components/AppGrid"
+import type { Level } from "@shared/model"
+
+import { AppsByLevel } from "@/components/AppsByLevel"
 import { Hero } from "@/components/Hero"
-import { NoNotices } from "@/components/Notice"
+import { PortalContent } from "@/components/PortalContent"
+import { PostList } from "@/components/PostList"
 
 /** Thẻ khối trang chủ: tiêu đề + link "Xem tất cả" sang trang riêng */
 function Section({ id, title, href, delay, children }: { id: string; title: string; href: string; delay: string; children: ReactNode }) {
@@ -27,16 +30,18 @@ function Section({ id, title, href, delay, children }: { id: string; title: stri
 }
 
 export function HomePage() {
+  const [level, setLevel] = useState<Level | null>(null)
+
   return (
     <div className="flex flex-col gap-6">
       <Hero />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Section id="home-apps" title="Apps" href="/apps" delay="80ms">
-          <AppGrid />
+          <PortalContent>{(data) => <AppsByLevel data={data} level={level} onLevelChange={setLevel} />}</PortalContent>
         </Section>
         <Section id="home-news" title="Thông báo" href="/notifications" delay="160ms">
-          <NoNotices />
+          <PortalContent>{({ posts }) => <PostList posts={posts.slice(0, 3)} />}</PortalContent>
         </Section>
       </div>
     </div>

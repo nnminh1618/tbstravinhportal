@@ -8,9 +8,9 @@ import { NAV_ITEMS } from "@/data/nav"
  * Dọc trong sidebar máy tính, ngang ở thanh dưới điện thoại.
  */
 export function MainNav({ orientation }: { orientation: "vertical" | "horizontal" }) {
-  const path = useLocation().pathname.replace(/(.)\/$/, "$1")
-  // Trang 404 không khớp mục nào: khóa rỗng. Không dùng null – Tabs của react-aria khi đó tự chọn lại liên tục.
-  const current = NAV_ITEMS.some(({ to }) => to === path) ? path : ""
+  const path = useLocation().pathname
+  // Trang con (/notifications/12) vẫn sáng mục cha. Trang không khớp mục nào (404, đăng nhập): khóa rỗng. Không dùng null – Tabs của react-aria khi đó tự chọn lại liên tục.
+  const current = NAV_ITEMS.find(({ to }) => (to === "/" ? path === "/" : `${path}/`.startsWith(`${to}/`)))?.to ?? ""
   const vertical = orientation === "vertical"
 
   return (
@@ -30,7 +30,7 @@ export function MainNav({ orientation }: { orientation: "vertical" | "horizontal
                 id={to}
                 href={to}
                 aria-current={to === current ? "page" : undefined}
-                className={vertical ? "justify-start gap-3 py-2" : "h-auto flex-1 flex-col gap-1 rounded-2xl px-1 py-2 text-xs whitespace-nowrap"}
+                className={vertical ? "justify-start gap-3 py-2" : "h-auto flex-1 flex-col gap-1 rounded-2xl px-0 py-2 text-[0.6875rem] whitespace-nowrap"}
               >
                 <Icon className={vertical ? "size-4" : "size-5"} aria-hidden />
                 {label}

@@ -4,6 +4,7 @@ import { Link, Surface } from "@heroui/react"
 
 import { Brand } from "@/components/Brand"
 
+import { Account } from "./Account"
 import { MainNav } from "./MainNav"
 
 /** Khung: sidebar trên máy tính (≥ lg); logo trên cùng + thanh điều hướng dưới trên điện thoại */
@@ -21,13 +22,17 @@ export function AppShell() {
           <Brand />
         </Link>
         <MainNav orientation="vertical" />
+        <div className="mt-auto">
+          <Account />
+        </div>
       </Surface>
 
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-20 bg-background/70 px-5 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-3 backdrop-blur-xl lg:hidden">
+        <header className="flex items-center justify-between gap-2 sticky top-0 z-20 bg-background/70 px-5 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-3 backdrop-blur-xl lg:hidden">
           <Link href="/" aria-label="Trang chủ" className="no-underline">
             <Brand />
           </Link>
+          <Account compact />
         </header>
         <main className="mx-auto w-full max-w-5xl px-5 pt-3 pb-[calc(7rem+env(safe-area-inset-bottom))] lg:px-10 lg:py-10">
           <Outlet />

@@ -6,42 +6,61 @@ Bản chạy thật: https://portal.tbstravinh.io.vn
 
 ## Chạy thử
 
+Tạo file `.env.development.local` (không đưa lên git) để có tài khoản quản trị trên máy:
+
+```
+ADMIN_USERNAME=...
+ADMIN_PASSWORD=...
+```
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
+- Cổng thông tin: http://localhost:5173
+- Quản trị: http://localhost:5173/admin
+
+Không cần cài database: bản dev dùng PGlite, dữ liệu nằm trong `.data/` (xóa thư mục này để làm lại từ đầu).
+
+## Kiểm tra và build
 
 ```bash
+npm test
 npm run build
 ```
-
-Kết quả nằm trong `dist/` – là web tĩnh. Dùng `BrowserRouter` (URL sạch như `/apps`), nên máy chủ phải rewrite mọi đường dẫn không phải file về `index.html` (Vercel: đã có `vercel.json`).
 
 ## Cấu trúc
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| `src/data/apps.ts` | **Danh sách ứng dụng** – thêm app mới ở đây |
-| `src/data/nav.ts` | Menu điều hướng |
-| `src/data/greetings.ts` | Lời chào theo buổi + câu chúc (5 câu mỗi buổi, đổi theo ngày) |
-| `src/styles.css` | Tailwind + HeroUI, màu TBS (`tbs-green`, `tbs-green-bright`, `tbs-lime`, `tbs-lime-light`), theme HeroUI |
-| `src/layout/` | `AppShell` (sidebar máy tính, bottom bar điện thoại), `MainNav` (HeroUI Tabs) |
-| `src/components/` | `Brand`, `Hero`, `useNow`, `PageTitle`, `AppGrid` (lưới icon app), `Notice`/`NoNotices` (EmptyState) |
-| `src/three/` | Cảnh 3D (three.js, tải lười): robot vẫy tay, mèo cam 404 |
-| `src/pages/` | Trang chủ, Thông báo, Apps, Tiện ích, 404 |
+| `src/` | Cổng thông tin: `pages/`, `components/`, `layout/`, `three/` (cảnh 3D), `styles.css` (màu TBS, theme HeroUI) |
+| `src/admin/` | Trang quản trị, tách riêng khỏi cổng thông tin |
+| `src/data/` | Menu, lời chào, hình icon app, dữ liệu cổng thông tin (`portal.tsx`) |
+| `shared/model.ts` | Kiểu dữ liệu, cấp, đối tượng được xem, danh sách icon và màu |
+| `server/` | API: `app.ts` (đường dẫn, quyền xem), `auth.ts` (đăng nhập), `schema.ts` (bảng dữ liệu), `input.ts` (kiểm tra dữ liệu nhập) |
+| `api/index.ts` | Điểm vào của Vercel Function |
 
-## Thêm ứng dụng
+## Nội dung
 
-Thêm một mục vào `APPS` trong `src/data/apps.ts`. Bấm vào ứng dụng sẽ mở link gốc trong tab mới.
+App, tài liệu, danh mục, tin tức, thông báo, người dùng và nhóm đều quản lý trong trang quản trị. Mỗi app, tài liệu hoặc bài viết chọn được ai xem: mọi người (mặc định), người đã đăng nhập, hoặc các nhóm cụ thể.
+
+Portal chỉ lưu link, không lưu file:
+
+| Nội dung | Link |
+| --- | --- |
+| Logo app, ảnh trong bài | Ảnh trong kho GitHub công khai. Dán link file trên GitHub, form tự đổi sang jsDelivr. Khi thay ảnh nên đặt tên file mới vì jsDelivr giữ bản cũ một thời gian |
+| Video | YouTube hoặc Google Drive (xem ngay trong bài), link khác thì mở tab mới |
+| Tài liệu | Google Docs, Sheets, Slides, Forms, Drive. Portal chỉ ẩn/hiện link; ai mở được file là do cài đặt chia sẻ trong Google |
 
 ## Deploy
 
-Deploy lên **Vercel** bằng Vercel CLI (Framework: Vite, Output: `dist`):
+Deploy lên **Vercel** bằng Vercel CLI. Lần đầu cần:
+
+1. Tạo database Postgres (Neon trong Vercel Marketplace, vùng Singapore) và gắn vào project để có `DATABASE_URL`.
+2. Thêm `ADMIN_USERNAME`, `ADMIN_PASSWORD` cho môi trường Production.
+3. Sau lần đăng nhập đầu tiên, đổi mật khẩu trong trang quản trị rồi xóa `ADMIN_PASSWORD` trên Vercel.
 
 ```bash
-npm i -g vercel
-vercel login
 vercel --prod
 ```
